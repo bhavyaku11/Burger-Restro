@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BUNBAAZ (बनबाज़) — Desi cravings, modern smash craft. Hand-roasted desi masala burgers hot off the tawa in 12 minutes." />
+  <meta name="theme-color" content="#0C4F3B" />
+  <title>BUNBAAZ (बनबाज़) — फुल तड़का</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M3 13C3 6.2 8.8 2 16 2C23.2 2 29 6.2 29 13H3Z' fill='%23FF4D15'/%3E%3Crect x='11' y='6.2' width='2.8' height='1.5' rx='0.75' transform='rotate(-18 11 6.2)' fill='%23FAF1DF'/%3E%3Crect x='15.2' y='4.8' width='2.8' height='1.5' rx='0.75' fill='%23FAF1DF'/%3E%3Crect x='19.8' y='6.6' width='2.8' height='1.5' rx='0.75' transform='rotate(18 19.8 6.6)' fill='%23FAF1DF'/%3E%3Crect x='2' y='15' width='28' height='3.6' rx='1.8' fill='%23DDF757'/%3E%3Cpath d='M4.5 20.6H27.5V22.5C27.5 24.7 25.7 26.5 23.5 26.5H8.5C6.3 26.5 4.5 24.7 4.5 22.5V20.6Z' fill='%230C4F3B'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Poppins Black (Devanagari Hero) + Big Shoulders Display + Teko + Bricolage Grotesque + Anek Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Poppins:wght@800;900&family=Teko:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Reusable Brand Tokens + Shared Chrome/Thaila + Landing Styles -->
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/menu.css?v=4" />
+  <link rel="stylesheet" href="./styles/landing.css?v=4" />
+</head>
+<body id="top">
+  <!-- ==================== STICKY MINIMAL NAVIGATION ==================== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="#top" class="nav-brand" aria-label="BUNBAAZ Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 28" fill="none">
+            <!-- Minimal Geometric Top Bun -->
+            <path d="M3 13C3 6.2 8.8 2 16 2C23.2 2 29 6.2 29 13H3Z" fill="#FF4D15" />
+            <!-- Crisp Sesame Seeds -->
+            <rect x="11" y="6.2" width="2.8" height="1.5" rx="0.75" transform="rotate(-18 11 6.2)" fill="#FAF1DF" />
+            <rect x="15.2" y="4.8" width="2.8" height="1.5" rx="0.75" fill="#FAF1DF" />
+            <rect x="19.8" y="6.6" width="2.8" height="1.5" rx="0.75" transform="rotate(18 19.8 6.6)" fill="#FAF1DF" />
+            <!-- Zesty Lime Cheese / Patty Layer -->
+            <rect x="2" y="15" width="28" height="3.6" rx="1.8" fill="#DDF757" />
+            <!-- Deep Forest Base Bun -->
+            <path d="M4.5 20.6H27.5V22.5C27.5 24.7 25.7 26.5 23.5 26.5H8.5C6.3 26.5 4.5 24.7 4.5 22.5V20.6Z" fill="#0C4F3B" />
+          </svg>
+        </span>
+        <span class="nav-wordmark">
+          <span class="wm-bun">BUN</span><span class="wm-baaz">BAAZ</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#top" class="is-active" aria-current="page">Home</a></li>
+        <li><a href="./menu.html">Menu</a></li>
+        <li><a href="./bestsellers.html">Best Seller</a></li>
+        <li><a href="./adda.html">Adda</a></li>
+        <li><a href="./reviews.html">Reviews</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-bag-nav" id="open-bag-btn" aria-label="Open your Thaila bag" aria-haspopup="dialog" aria-controls="bag-drawer">
+          <span class="bag-nav-label" id="nav-bag-label">THAILA</span>
+          <span class="bag-nav-count" id="nav-bag-count">0</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="#top" class="is-current">HOME</a>
+    <a href="./menu.html">MENU</a>
+    <a href="./bestsellers.html">BEST SELLER</a>
+    <a href="./adda.html">ADDA</a>
+    <a href="./reviews.html">REVIEWS</a>
+  </div>
+
+  <!-- ==================== HERO STAGE (CLEAN & FOCUSED) ==================== -->
+  <main>
+    <section class="hero-wrap" aria-label="BUNBAAZ Hero">
+      <div class="hero-stage" id="hero-stage">
+        <!-- Bespoke Layer 1: Sculpted Jaipur Jaali Lattice Overlay -->
+        <div class="hero-jaali-layer" aria-hidden="true"></div>
+
+        <!-- Bespoke Layer 2: Luxury Architectural Chakra Sun-Halo & Corner Finials -->
+        <svg class="hero-architecture-svg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- Subtle Outer Concentric Architectural Rings Centered on Burger Arch -->
+          <g transform="translate(720, 495)">
+            <!-- Deep Forest Sculptural Solid Halo Band -->
+            <circle r="350" fill="none" stroke="#0C4F3B" stroke-width="46" opacity="0.96" />
+            <!-- Fine Precision Cream Inner & Outer Orbit Hairlines -->
+            <circle r="386" fill="none" stroke="#F9EFDB" stroke-width="1.35" stroke-opacity="0.34" stroke-dasharray="10 10" />
+            <circle r="446" fill="none" stroke="#F9EFDB" stroke-width="1.15" stroke-opacity="0.22" />
+            <circle r="525" fill="none" stroke="#082E23" stroke-width="1.2" stroke-opacity="0.16" stroke-dasharray="3 12" />
+
+            <!-- Crisp 8-Point Cardinal Rangoli Star Ornaments on the Orbit -->
+            <g class="halo-ornament" fill="#DDF757" opacity="0.92">
+              <polygon transform="translate(-386, -86) scale(0.58)" points="0,-18 4.2,-5.5 16,-11 8.5,-1 18,4.5 6,6 9,18 0,9 -9,18 -6,6 -18,4.5 -8.5,-1 -16,-11 -4.2,-5.5" />
+              <polygon transform="translate(386, -86) scale(0.58)" points="0,-18 4.2,-5.5 16,-11 8.5,-1 18,4.5 6,6 9,18 0,9 -9,18 -6,6 -18,4.5 -8.5,-1 -16,-11 -4.2,-5.5" />
+            </g>
+            <!-- Subtle Diamond Horizon Ticks -->
+            <g class="halo-ornament" fill="#F9EFDB" opacity="0.5">
+              <polygon points="-446,-8 -440,0 -446,8 -452,0" />
+              <polygon points="446,-8 452,0 446,8 440,0" />
+            </g>
+          </g>
+
+          <!-- Quiet Luxury Corner Architectural Framing Brackets -->
+          <g stroke="#F9EFDB" stroke-opacity="0.32" stroke-width="1.5" fill="none" stroke-linecap="round">
+            <!-- Top Left -->
+            <path d="M 32 68 V 32 H 68" />
+            <circle cx="32" cy="32" r="2.5" fill="#DDF757" stroke="none" opacity="0.85" />
+            <!-- Top Right -->
+            <path d="M 1408 68 V 32 H 1372" />
+            <circle cx="1408" cy="32" r="2.5" fill="#DDF757" stroke="none" opacity="0.85" />
+          </g>
+        </svg>
+
+        <!-- Giant 2-Word Heavy Devanagari Display Typography -->
+        <div class="hero-display-layer">
+          <h1 class="hero-giant-title" lang="hi" aria-label="फुल तड़का — Full Tadka">
+            <span class="word-left">फुल</span>
+            <span class="word-right">तड़का</span>
+          </h1>
+        </div>
+
+        <!-- Centerpiece Luxury Mehraab Cream Arch + Modified Floating Hero Burger -->
+        <div class="hero-arch-wrap">
+          <div class="hero-arch-bg" id="hero-arch">
+            <span class="arch-crest" aria-hidden="true"></span>
+          </div>
+          <div class="hero-burger-parallax" id="hero-burger-parallax">
+            <div class="hero-burger-stage" id="hero-burger-stage">
+              <img
+                src="./assets/hero-burger.png"
+                alt="BUNBAAZ Desi Crispy Masala Cheeseburger with sesame bun, cheddar, tomato, red onion, and curly lettuce"
+                class="hero-burger-img"
+                id="hero-burger"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <div class="hero-burger-shadow" id="hero-burger-shadow"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Left Organic Cream Cutout + 4.9★ Rating Pill -->
+        <div class="hero-corner-cutout">
+          <div class="rating-pill hero-anim">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar-dot">AK</span>
+              <span class="avatar-dot">RS</span>
+              <span class="avatar-dot">PM</span>
+            </div>
+            <div class="rating-copy">
+              <div class="rating-stars">4.9 <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+              <div class="rating-sub">12k+ happy foodies</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Single Loud Circular CTA -->
+        <button type="button" class="hero-circle-cta" id="hero-order-btn" aria-label="Order Karo">
+          <span class="cta-main">ORDER<br />KARO</span>
+          <span class="cta-hi">3 taps max</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== FULL-BLEED KINETIC MARQUEE ==================== -->
+    <section class="marquee-band" aria-label="BUNBAAZ Specialties">
+      <div class="marquee-inner" id="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">DESI SMASH</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">MASALA TIKKI</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item is-hi" lang="hi">असली बनबाज़</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">TADKA FRIES</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">NIMBU SHIKANJI</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item is-hi" lang="hi">गरमा-गरम</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item" aria-hidden="true">DESI SMASH</span>
+          <span class="marquee-sep" aria-hidden="true">&#10041;</span>
+          <span class="marquee-item" aria-hidden="true">MASALA TIKKI</span>
+          <span class="marquee-sep" aria-hidden="true">&#10041;</span>
+          <span class="marquee-item is-hi" aria-hidden="true">असली बनबाज़</span>
+          <span class="marquee-sep" aria-hidden="true">&#10041;</span>
+          <span class="marquee-item" aria-hidden="true">TADKA FRIES</span>
+          <span class="marquee-sep" aria-hidden="true">&#10041;</span>
+          <span class="marquee-item" aria-hidden="true">NIMBU SHIKANJI</span>
+          <span class="marquee-sep" aria-hidden="true">&#10041;</span>
+          <span class="marquee-item is-hi" aria-hidden="true">गरमा-गरम</span>
+          <span class="marquee-sep" aria-hidden="true">&#10041;</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">DESI SMASH</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">MASALA TIKKI</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item is-hi">असली बनबाज़</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">TADKA FRIES</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">NIMBU SHIKANJI</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item is-hi">गरमा-गरम</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">DESI SMASH</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">MASALA TIKKI</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item is-hi">असली बनबाज़</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">TADKA FRIES</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item">NIMBU SHIKANJI</span>
+          <span class="marquee-sep">&#10041;</span>
+          <span class="marquee-item is-hi">गरमा-गरम</span>
+          <span class="marquee-sep">&#10041;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FULL-BLEED CINEMATIC FLAME-CRAFT PHILOSOPHY ==================== -->
+    <section class="flame-story" id="story" aria-label="The Bunbaaz Philosophy">
+      <!-- Full-Bleed Dramatic Chef Smashing Burger over Open Flames -->
+      <div class="flame-bg-wrap" aria-hidden="true">
+        <img
+          src="./assets/flame-craft.jpg"
+          alt=""
+          class="flame-bg-img"
+          id="flame-bg-img"
+        />
+        <div class="flame-scrim"></div>
+      </div>
+
+      <!-- Clean, High-Contrast Single-Screen Editorial Content -->
+      <div class="flame-inner">
+        <div class="flame-center">
+          <h2 class="flame-headline">
+            <span class="line-mask"><span class="line-inner">ZAIKA APNA.</span></span>
+            <span class="line-mask"><span class="line-inner is-lime">ANDAAZ APNA.</span></span>
+          </h2>
+
+          <div class="flame-copy manifesto-reveal">
+            <p class="flame-lead">
+              Desi cravings ko diya hai ek naya roop.
+            </p>
+            <p class="flame-punch">
+              THIS IS BURGER, THE BUNBAAZ WAY.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==================== SECTION 3: 12-MINUTE INTERACTIVE CRAVING TIMELINE ==================== -->
+    <section class="journey-section" id="journey" aria-label="12 Minutes From Craving to First Bite">
+      <div class="journey-grid" id="journey-panel" role="tabpanel" aria-labelledby="tab-lunch">
+        <!-- Left: Unified Headline + Moment Switcher + Timeline Rail -->
+        <div class="timeline-col journey-reveal">
+          <div class="journey-intro">
+            <h2 class="journey-headline">
+              12 MINUTES. <span class="is-fire">NO DRAMA.</span>
+            </h2>
+
+            <div class="moment-switcher" role="tablist" aria-label="Choose a Craving Moment">
+              <button type="button" class="moment-tab is-active" id="tab-lunch" data-moment="lunch" role="tab" aria-selected="true" aria-controls="journey-panel">
+                01:15 PM &middot; OFFICE BREAK
+              </button>
+              <button type="button" class="moment-tab" id="tab-midnight" data-moment="midnight" role="tab" aria-selected="false" aria-controls="journey-panel">
+                11:40 PM &middot; MIDNIGHT
+              </button>
+            </div>
+          </div>
+
+          <ol class="timeline-list" id="timeline-list">
+            <li class="timeline-step" data-step-idx="0">
+              <span class="step-dot" aria-hidden="true"></span>
+              <button type="button" class="step-card" aria-pressed="false">
+                <span class="step-time" data-slot="t0">01:15</span>
+                <strong class="step-title" data-slot="h0">Bhookh hits mid-meeting.</strong>
+              </button>
+            </li>
+
+            <li class="timeline-step" data-step-idx="1">
+              <span class="step-dot" aria-hidden="true"></span>
+              <button type="button" class="step-card" aria-pressed="false">
+                <span class="step-time" data-slot="t1">01:16</span>
+                <strong class="step-title" data-slot="h1">3 taps, order locked.</strong>
+              </button>
+            </li>
+
+            <li class="timeline-step" data-step-idx="2">
+              <span class="step-dot" aria-hidden="true"></span>
+              <button type="button" class="step-card" aria-pressed="false">
+                <span class="step-time" data-slot="t2">01:22</span>
+                <strong class="step-title" data-slot="h2">Iron tawa hits full fire.</strong>
+              </button>
+            </li>
+
+            <li class="timeline-step is-climax is-active" data-step-idx="3">
+              <span class="step-dot" aria-hidden="true"></span>
+              <button type="button" class="step-card" aria-pressed="true">
+                <span class="step-time" data-slot="t3">01:27</span>
+                <strong class="step-title" data-slot="h3">First bite. Mood set.</strong>
+              </button>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Right: Full-Height Editorial Framed Moment Visual -->
+        <div class="moment-card journey-reveal">
+          <img
+            src="./assets/story-lunch.jpg?v=3"
+            alt="Desi-modern BUNBAAZ Lunch Break visual — Paneer Tikka burger framed in a Mehraab arch overlooking sunlit Gurugram office towers"
+            class="moment-photo"
+            id="moment-photo"
+          />
+          <span class="moment-timer-badge">12 MIN TOTAL</span>
+          <div class="moment-persona">
+            <strong id="persona-name">ROHAN, 26</strong>
+            <span id="persona-role">Product Designer &middot; Gurugram</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MINIMAL CLOSING BAR ==================== -->
+  <div class="checker-trim" aria-hidden="true"></div>
+  <footer class="mini-footer">
+    <div class="mini-footer-inner">
+      <a href="#top" class="footer-brand" aria-label="BUNBAAZ Back to Top">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 32 28" fill="none">
+            <path d="M3 13C3 6.2 8.8 2 16 2C23.2 2 29 6.2 29 13H3Z" fill="#FF4D15" />
+            <rect x="11" y="6.2" width="2.8" height="1.5" rx="0.75" transform="rotate(-18 11 6.2)" fill="#FAF1DF" />
+            <rect x="15.2" y="4.8" width="2.8" height="1.5" rx="0.75" fill="#FAF1DF" />
+            <rect x="19.8" y="6.6" width="2.8" height="1.5" rx="0.75" transform="rotate(18 19.8 6.6)" fill="#FAF1DF" />
+            <rect x="2" y="15" width="28" height="3.6" rx="1.8" fill="#DDF757" />
+            <path d="M4.5 20.6H27.5V22.5C27.5 24.7 25.7 26.5 23.5 26.5H8.5C6.3 26.5 4.5 24.7 4.5 22.5V20.6Z" fill="#F9EFDB" />
+          </svg>
+        </span>
+        <span class="footer-wordmark"><span class="fw-bun">BUN</span><span class="fw-baaz">BAAZ</span></span>
+      </a>
+      <p class="footer-note">BUNBAAZ &middot; Fresh Desi Smash &mdash; Seared off the iron tawa in 12 minutes.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bag Bar -->
+  <div class="mobile-bag-bar" id="mobile-bag-bar" hidden>
+    <div class="mbb-left">
+      <strong id="mbb-summary">0 items &middot; ₹0</strong>
+      <span>Fresh in 12 min</span>
+    </div>
+    <button type="button" class="mbb-btn" id="mbb-open-btn">VIEW THAILA &rarr;</button>
+  </div>
+
+  <!-- ==================== SLIDE-OVER ORDER BAG DRAWER (YOUR THAILA) ==================== -->
+  <div class="drawer-backdrop" id="bag-drawer-backdrop" aria-hidden="true">
+    <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title">
+      <div class="bd-top">
+        <div class="bd-head">
+          <div>
+            <h2 class="bd-head-title" id="bag-drawer-title">YOUR <span>THAILA</span></h2>
+            <p class="bd-head-sub" id="bd-head-sub">0 items &middot; Ready in 12 min hot</p>
+          </div>
+          <button type="button" class="bd-close" id="close-bag-btn" aria-label="Close bag drawer">&times;</button>
+        </div>
+
+        <div class="bd-progress" id="bd-progress">
+          <div class="bd-prog-text">
+            <span id="bd-prog-msg">Add <b>₹299</b> for FREE delivery</span>
+            <span id="bd-prog-ratio">₹0 / ₹299</span>
+          </div>
+          <div class="bd-bar"><div class="bd-bar-fill" id="bd-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="bd-body" id="bd-body"></div>
+
+      <div class="bd-foot" id="bd-foot">
+        <form class="promo-row" id="promo-form">
+          <input
+            type="text"
+            id="promo-input"
+            placeholder="Promo code (try TADKA10)"
+            aria-label="Enter promo code"
+            autocomplete="off"
+          />
+          <button type="submit" class="promo-apply" id="promo-apply-btn">APPLY</button>
+        </form>
+        <div class="promo-applied-chip" id="promo-applied-chip" hidden>
+          <span id="promo-applied-text"></span>
+          <button type="button" id="promo-remove-btn" aria-label="Remove promo code">&times;</button>
+        </div>
+
+        <div class="bill-rows">
+          <div class="bill-row"><span>Item Total</span><span id="bill-subtotal">₹0</span></div>
+          <div class="bill-row is-discount" id="bill-discount-row" hidden>
+            <span id="bill-discount-label">Promo Discount</span>
+            <span id="bill-discount-val">-₹0</span>
+          </div>
+          <div class="bill-row"><span>Tawa Delivery</span><span id="bill-delivery">FREE</span></div>
+          <div class="bill-row total"><span>To Pay</span><span id="bill-total">₹0</span></div>
+        </div>
+
+        <button type="button" class="place-btn" id="place-order-btn">
+          <span>PLACE ORDER &middot; 12 MIN</span>
+          <span id="place-order-total">₹0 &rarr;</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
+
+  <!-- Local Data & Shared Thaila Script -->
+  <script src="./js/menu-data.js" defer></script>
+  <script src="./js/thaila-ui.js?v=5" defer></script>
+  <!-- GSAP 3 + ScrollTrigger + Lenis Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="./js/landing.js?v=6" defer></script>
+</body>
+</html>

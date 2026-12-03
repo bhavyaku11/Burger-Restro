@@ -1,0 +1,110 @@
+/* ==========================================================================
+   BUNBAAZ (बनबाज़) — Desi + Modern Burger Brand Design Tokens
+   Single Source of Truth for Colors, Typography, Shapes, Patterns & Motion
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Core Brand Palette (5 Signature Swatches)
+     ------------------------------------------------------------------------ */
+  --color-forest: #0C4F3B;       /* पुदीना — Deep Herb Forest (Primary Anchor) */
+  --color-fire: #FF4D15;         /* तड़का  — Electric Tandoor Vermilion (Heat & CTA) */
+  --color-lime: #DDF757;         /* नींबू  — Zesty Electric Citrus (Pop & Stickers) */
+  --color-cream: #F9EFDB;        /* मक्खन  — Warm Brioche Editorial Cream */
+  --color-ink: #082E23;          /* काजल   — Deep Roasted Forest Ink */
+
+  /* Extended Functional Surfaces & Tints */
+  --color-paper: #F4EDE0;        /* Warm Sand-Paper Page Background */
+  --color-surface: #FFFBF2;      /* Elevated Warm Paper Card */
+  --color-surface-pure: #FFFDF8; /* Crisp Specimen Card */
+  --color-cream-deep: #ECE0C9;   /* Input Fill / Subtle Divider */
+  --color-fire-deep: #E53B08;    /* Sculpted Ember Edge Shade */
+  --color-fire-glow: #FF6226;    /* Radiant Tandoor Center Highlight */
+  --color-fire-light: #FF6B38;   /* Checkerboard Secondary Orange */
+  --color-forest-mid: #166B51;   /* Architectural Halo Accent */
+  --color-veg: #15803D;          /* Authentic Indian Veg Mark */
+  --color-nonveg: #C81E1E;       /* Authentic Indian Non-Veg Mark */
+  --color-spicy: #E11D48;        /* Mirchi Heat Mark */
+
+  /* Bespoke Luxury Hero Surface Gradient */
+  --grad-hero-fire: radial-gradient(
+    ellipse 78% 72% at 50% 56%,
+    var(--color-fire-glow) 0%,
+    var(--color-fire) 52%,
+    var(--color-fire-deep) 100%
+  );
+
+  /* Semantic Aliases */
+  --bg-canvas: var(--color-paper);
+  --bg-card: var(--color-surface-pure);
+  --bg-dark: var(--color-ink);
+  --text-primary: var(--color-ink);
+  --text-heading: var(--color-forest);
+  --text-muted: rgba(8, 46, 35, 0.62);
+  --text-on-dark: var(--color-cream);
+  --text-on-fire: var(--color-surface-pure);
+  --border-subtle: rgba(12, 79, 59, 0.12);
+  --border-strong: rgba(12, 79, 59, 0.28);
+  --border-on-dark: rgba(250, 241, 223, 0.18);
+
+  /* ------------------------------------------------------------------------
+     2. Typography — Latin + Devanagari (Hindi / Hinglish / English)
+     ------------------------------------------------------------------------ */
+  --font-display: 'Big Shoulders Display', 'Impact', sans-serif;
+  --font-hero-devanagari: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+  --font-hindi-display: 'Poppins', 'Anek Devanagari', sans-serif;
+  --font-hindi-condensed: 'Teko', 'Anek Devanagari', sans-serif;
+  --font-ui: 'Bricolage Grotesque', 'Anek Devanagari', system-ui, sans-serif;
+  --font-hindi-ui: 'Anek Devanagari', 'Bricolage Grotesque', system-ui, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-eyebrow: 0.72rem;
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.25rem;
+  --text-display-lg: clamp(3rem, 6.2vw, 5.25rem);
+  --text-display-hero: clamp(4.5rem, 11vw, 9.5rem);
+
+  /* ------------------------------------------------------------------------
+     3. Spacing & Layout Grid
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  --container-board: 1120px;
+  --container-site: 1280px;
+
+  /* ------------------------------------------------------------------------
+     4. Radii & Elevation (Signature Shapes)
+     ------------------------------------------------------------------------ */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-arch: 999px 999px 22px 22px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 2px 14px rgba(8, 46, 35, 0.045), 0 1px 2px rgba(8, 46, 35, 0.04);
+  --shadow-lift: 0 14px 32px rgba(8, 46, 35, 0.12), 0 4px 10px rgba(8, 46, 35, 0.06);
+  --shadow-sticker: 0 8px 20px rgba(8, 46, 35, 0.16);
+
+  /* ------------------------------------------------------------------------
+     5. Motion Tokens (GSAP + Lenis Standards)
+     ------------------------------------------------------------------------ */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 650ms;
+}

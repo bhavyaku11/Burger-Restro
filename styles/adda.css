@@ -1,0 +1,991 @@
+/* ==========================================================================
+   BUNBAAZ (बनबाज़) — Part 04: ADDA (असली अड्डा) Styles
+   Shared Header, Footer, Bag Drawer & Customize Modal live in styles/menu.css
+   ========================================================================== */
+
+/* ==========================================================================
+   1. ACT 1 — FLAGSHIP ADDA STAGE (DEEP FOREST + MEHRAAB ARCH SHOWCASE)
+   ========================================================================== */
+.adda-hero-wrap {
+  max-width: var(--container-site);
+  margin: 0 auto;
+  padding: 14px 28px 28px;
+}
+
+.adda-hero-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 76% 42%, rgba(255, 77, 21, 0.22) 0%, transparent 52%),
+    radial-gradient(circle at 20% 70%, rgba(22, 107, 81, 0.52) 0%, transparent 58%),
+    linear-gradient(124deg, var(--color-forest) 0%, #093B2C 60%, #06251C 100%);
+  padding: clamp(26px, 3.6vw, 40px) clamp(24px, 4vw, 52px);
+  color: var(--color-cream);
+  box-shadow: 0 22px 48px rgba(8, 46, 35, 0.16);
+}
+
+@media (min-width: 861px) {
+  .adda-hero-stage {
+    height: 468px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.adda-hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23F9EFDB' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.adda-hero-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: center;
+}
+
+.adda-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.city-chip {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(249, 239, 219, 0.22);
+  background: rgba(8, 46, 35, 0.5);
+  color: rgba(249, 239, 219, 0.84);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-bounce);
+}
+
+.city-chip:hover {
+  border-color: var(--color-lime);
+  color: var(--color-cream);
+}
+
+.city-chip.is-active {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-ink);
+  box-shadow: 0 6px 16px rgba(221, 247, 87, 0.26);
+}
+
+.adda-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.55rem, 5.8vw, 5.1rem);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  margin-bottom: 10px;
+}
+
+.adda-title span {
+  color: var(--color-lime);
+}
+
+.adda-hi {
+  font-family: var(--font-hindi-condensed);
+  font-size: clamp(1.3rem, 2vw, 1.62rem);
+  font-weight: 600;
+  color: var(--color-fire);
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+}
+
+.adda-spot-line {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: rgba(249, 239, 219, 0.86);
+  margin-bottom: 24px;
+}
+
+.adda-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-booth-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--color-fire);
+  color: #FFFDF8;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(255, 77, 21, 0.34);
+  transition: transform 0.22s var(--ease-bounce), background-color 0.2s ease;
+}
+
+.btn-booth-hero:hover {
+  transform: translateY(-2px);
+  background: var(--color-fire-deep);
+}
+
+.btn-pickup-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(249, 239, 219, 0.32);
+  background: rgba(255, 253, 248, 0.06);
+  color: var(--color-cream);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-pickup-hero:hover {
+  background: rgba(249, 239, 219, 0.14);
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+}
+
+/* Right: Mehraab Architectural Arch Photo Card */
+.adda-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.adda-arch-frame {
+  position: relative;
+  width: clamp(330px, 36vw, 446px);
+  aspect-ratio: 4 / 3.25;
+  border-radius: 175px 175px 24px 24px;
+  border: 2.5px solid rgba(221, 247, 87, 0.36);
+  background: #082E23;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.34);
+}
+
+.adda-arch-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 172px 172px 21px 21px;
+  overflow: hidden;
+  background: #082E23;
+}
+
+.adda-arch-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-snappy);
+}
+
+.adda-arch-frame:hover .adda-arch-photo {
+  transform: scale(1.03);
+}
+
+.adda-late-seal {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 6;
+  width: 78px;
+  height: 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+  transform: rotate(9deg);
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.34));
+  pointer-events: none;
+}
+
+.adda-late-seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.adda-late-seal span {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.88;
+  text-align: center;
+}
+
+.adda-late-seal .als-top { font-size: 1.4rem; }
+.adda-late-seal .als-bot { font-size: 0.72rem; letter-spacing: 0.08em; }
+
+/* ==========================================================================
+   2. ACT 2 — ADDA LINEUP (LIVE NIGHTS + OFF-MENU SECRET DROP)
+   ========================================================================== */
+.lineup-section {
+  position: relative;
+  padding: 40px 28px 54px;
+  background-image:
+    linear-gradient(to right, rgba(12, 79, 59, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 79, 59, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.lineup-inner,
+.squad-inner {
+  max-width: calc(var(--container-site) - 56px);
+  margin: 0 auto;
+}
+
+.lineup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid rgba(12, 79, 59, 0.14);
+}
+
+.lineup-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lineup-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.3rem, 3.8vw, 3.45rem);
+  line-height: 0.88;
+  color: var(--color-forest);
+  text-transform: uppercase;
+}
+
+.lineup-title span {
+  color: var(--color-fire);
+}
+
+.lineup-hi {
+  font-family: var(--font-hindi-condensed);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.lineup-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-surface-pure);
+  border: 1.25px solid rgba(12, 79, 59, 0.14);
+  border-radius: var(--radius-pill);
+  padding: 5px;
+  box-shadow: var(--shadow-card);
+}
+
+.lf-tab {
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--color-forest);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lf-tab:hover {
+  background: rgba(12, 79, 59, 0.07);
+}
+
+.lf-tab.is-active {
+  background: var(--color-forest);
+  color: var(--color-lime);
+}
+
+.lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lineup-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-pure);
+  border: 1.5px solid rgba(12, 79, 59, 0.14);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(8, 46, 35, 0.06);
+  transition: transform 0.28s var(--ease-snappy), box-shadow 0.28s ease, border-color 0.2s ease;
+}
+
+.lineup-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(8, 46, 35, 0.11);
+  border-color: rgba(12, 79, 59, 0.28);
+}
+
+.lineup-card.is-drop-card {
+  background: linear-gradient(160deg, #0C4F3B 0%, #082E23 100%);
+  border-color: rgba(221, 247, 87, 0.35);
+  color: var(--color-cream);
+}
+
+.lc-media {
+  position: relative;
+  height: 210px;
+  background: #102B22;
+  overflow: hidden;
+}
+
+.lc-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lineup-card.is-drop-card .lc-media {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 77, 21, 0.28) 0%, #062118 76%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.lineup-card.is-drop-card .lc-media img {
+  width: 78%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.45));
+}
+
+.lc-badge-row {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lc-kind-pill {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-forest);
+  color: var(--color-lime);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lineup-card.is-drop-card .lc-kind-pill {
+  background: var(--color-fire);
+  color: #FFFDF8;
+}
+
+.lc-time-pill {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--color-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.lc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+}
+
+.lc-city-line {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-fire);
+  margin-bottom: 5px;
+}
+
+.lineup-card.is-drop-card .lc-city-line {
+  color: var(--color-lime);
+}
+
+.lc-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.78rem;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--color-forest);
+  margin-bottom: 8px;
+}
+
+.lineup-card.is-drop-card .lc-title {
+  color: var(--color-cream);
+}
+
+.lc-desc {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.lineup-card.is-drop-card .lc-desc {
+  color: rgba(249, 239, 219, 0.78);
+}
+
+.lc-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(12, 79, 59, 0.14);
+}
+
+.lineup-card.is-drop-card .lc-foot {
+  border-top-color: rgba(249, 239, 219, 0.16);
+}
+
+.lc-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-forest);
+}
+
+.btn-rsvp {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-forest);
+  background: var(--color-forest);
+  color: var(--color-lime);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-bounce), background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-rsvp:hover {
+  transform: translateY(-1px);
+  background: var(--color-ink);
+}
+
+.btn-rsvp.is-saved {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-ink);
+}
+
+.drop-price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.drop-price {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.72rem;
+  line-height: 1;
+  color: var(--color-lime);
+}
+
+.drop-custom-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: rgba(249, 239, 219, 0.8);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   3. ACT 3 — SQUAD & PARTY BOXES (ON TADKA FIRE #FF4D15)
+   ========================================================================== */
+.squad-section {
+  position: relative;
+  background: var(--grad-hero-fire);
+  padding: 54px 28px 66px;
+  overflow: hidden;
+  scroll-margin-top: 72px;
+}
+
+.squad-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23FFFDF8' stroke-opacity='0.085' stroke-width='1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.squad-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.squad-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.squad-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 4.4vw, 3.85rem);
+  line-height: 0.88;
+  color: #FFFDF8;
+  text-transform: uppercase;
+}
+
+.squad-title span {
+  color: var(--color-lime);
+}
+
+.squad-hi {
+  font-family: var(--font-hindi-condensed);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: rgba(255, 253, 248, 0.9);
+  margin-top: 4px;
+}
+
+.btn-full-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--color-forest);
+  color: var(--color-lime);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 22px rgba(8, 46, 35, 0.24);
+  transition: transform 0.2s var(--ease-bounce), background-color 0.2s ease;
+}
+
+.btn-full-menu:hover {
+  transform: translateY(-2px);
+  background: var(--color-ink);
+}
+
+.squad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.squad-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-pure);
+  border-radius: 26px;
+  overflow: hidden;
+  border: 1.5px solid rgba(8, 46, 35, 0.14);
+  box-shadow: 0 18px 36px rgba(8, 46, 35, 0.2);
+  transition: transform 0.28s var(--ease-snappy), box-shadow 0.28s ease;
+}
+
+.squad-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 44px rgba(8, 46, 35, 0.26);
+}
+
+.squad-stage {
+  position: relative;
+  height: 196px;
+  background: radial-gradient(circle at 50% 62%, #1C3F33 0%, #082118 76%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Layered transparent cutouts collage for group boxes */
+.squad-collage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.squad-collage img {
+  position: relative;
+  width: 44%;
+  max-height: 145px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.45));
+  transition: transform 0.35s var(--ease-snappy);
+}
+
+.squad-collage.is-pair img:first-child { transform: translateX(10px) scale(0.95); z-index: 2; }
+.squad-collage.is-pair img:last-child { transform: translateX(-10px); z-index: 3; }
+
+.squad-collage.is-quartet img {
+  width: 34%;
+  margin: 0 -10px;
+}
+
+.squad-collage.is-quartet img:nth-child(2) {
+  width: 40%;
+  transform: translateY(-6px);
+  z-index: 4;
+}
+
+.squad-collage.is-combo img:first-child { width: 46%; transform: translateX(10px); z-index: 3; }
+.squad-collage.is-combo img:last-child { width: 38%; transform: translateX(-10px) translateY(6px); z-index: 2; }
+
+.squad-card:hover .squad-collage img {
+  transform: scale(1.06);
+}
+
+.squad-pill-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.squad-save-tag {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-lime);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.squad-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+}
+
+.squad-title-sm {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.72rem;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--color-forest);
+  margin-bottom: 6px;
+}
+
+.squad-desc {
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.squad-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(12, 79, 59, 0.14);
+}
+
+.squad-price {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--color-forest);
+}
+
+/* ==========================================================================
+   4. BOOTH BOOKING MODAL (#booth-modal-backdrop)
+   ========================================================================== */
+.booth-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 125;
+  background: rgba(8, 46, 35, 0.56);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.booth-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.booth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  background: var(--color-surface-pure);
+  border-radius: 28px;
+  border: 1.5px solid rgba(12, 79, 59, 0.18);
+  padding: 24px 24px 26px;
+  box-shadow: 0 28px 60px rgba(8, 46, 35, 0.34);
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.28s var(--ease-snappy);
+}
+
+.booth-modal-backdrop.is-open .booth-modal {
+  transform: translateY(0) scale(1);
+}
+
+.bm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1.25px solid rgba(12, 79, 59, 0.12);
+}
+
+.bm-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2rem;
+  line-height: 0.92;
+  color: var(--color-forest);
+  text-transform: uppercase;
+}
+
+.bm-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.bm-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.25px solid rgba(12, 79, 59, 0.18);
+  background: var(--color-paper);
+  color: var(--color-forest);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.bm-field {
+  margin-bottom: 14px;
+}
+
+.bm-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+  margin-bottom: 7px;
+}
+
+.bm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.bm-pill {
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1.25px solid rgba(12, 79, 59, 0.18);
+  background: var(--color-paper);
+  color: var(--color-forest);
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.bm-pill.is-selected {
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+  color: var(--color-lime);
+}
+
+.bm-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.25px solid rgba(12, 79, 59, 0.2);
+  background: var(--color-paper);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.bm-submit {
+  width: 100%;
+  margin-top: 6px;
+  padding: 13px 20px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--color-fire);
+  color: #FFFDF8;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(255, 77, 21, 0.28);
+}
+
+.bm-pass {
+  text-align: center;
+  padding: 10px 6px 4px;
+}
+
+.bm-pass-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-lime);
+  color: var(--color-ink);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.bm-pass h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.2rem;
+  line-height: 0.92;
+  color: var(--color-forest);
+  margin-bottom: 8px;
+}
+
+.bm-pass p {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .lineup-grid,
+  .squad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 840px) {
+  .adda-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .adda-arch-frame {
+    max-width: 390px;
+  }
+}
+
+@media (max-width: 640px) {
+  .adda-hero-wrap {
+    padding: 10px 14px 20px;
+  }
+  .adda-hero-stage {
+    border-radius: 24px;
+    padding: 22px 16px 24px;
+  }
+  .lineup-section {
+    padding: 32px 14px 44px;
+  }
+  .lineup-inner,
+  .squad-inner {
+    max-width: 100%;
+  }
+  .lineup-grid,
+  .squad-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .squad-section {
+    padding: 38px 14px 48px;
+  }
+  .adda-late-seal {
+    width: 70px;
+    height: 70px;
+    top: 8px;
+    right: 6px;
+  }
+}

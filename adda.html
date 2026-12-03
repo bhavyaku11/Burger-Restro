@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BUNBAAZ Adda (बनबाज़ अड्डा) — Open till 03:00 AM in Gurugram CyberHub, Bengaluru Indiranagar & Mumbai Bandra. Live iron-tawa grill, vinyl nights, secret drops & squad boxes." />
+  <meta name="theme-color" content="#0C4F3B" />
+  <title>BUNBAAZ (बनबाज़) — The Adda</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M3 13C3 6.2 8.8 2 16 2C23.2 2 29 6.2 29 13H3Z' fill='%23FF4D15'/%3E%3Crect x='11' y='6.2' width='2.8' height='1.5' rx='0.75' transform='rotate(-18 11 6.2)' fill='%23FAF1DF'/%3E%3Crect x='15.2' y='4.8' width='2.8' height='1.5' rx='0.75' fill='%23FAF1DF'/%3E%3Crect x='19.8' y='6.6' width='2.8' height='1.5' rx='0.75' transform='rotate(18 19.8 6.6)' fill='%23FAF1DF'/%3E%3Crect x='2' y='15' width='28' height='3.6' rx='1.8' fill='%23DDF757'/%3E%3Cpath d='M4.5 20.6H27.5V22.5C27.5 24.7 25.7 26.5 23.5 26.5H8.5C6.3 26.5 4.5 24.7 4.5 22.5V20.6Z' fill='%230C4F3B'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Poppins:wght@800;900&family=Teko:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tokens + Shared Nav/Bag Chrome + Adda Styles -->
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/menu.css?v=4" />
+  <link rel="stylesheet" href="./styles/adda.css?v=4" />
+</head>
+<body id="top">
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="./index.html" class="nav-brand" aria-label="BUNBAAZ Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 28" fill="none">
+            <path d="M3 13C3 6.2 8.8 2 16 2C23.2 2 29 6.2 29 13H3Z" fill="#FF4D15" />
+            <rect x="11" y="6.2" width="2.8" height="1.5" rx="0.75" transform="rotate(-18 11 6.2)" fill="#FAF1DF" />
+            <rect x="15.2" y="4.8" width="2.8" height="1.5" rx="0.75" fill="#FAF1DF" />
+            <rect x="19.8" y="6.6" width="2.8" height="1.5" rx="0.75" transform="rotate(18 19.8 6.6)" fill="#FAF1DF" />
+            <rect x="2" y="15" width="28" height="3.6" rx="1.8" fill="#DDF757" />
+            <path d="M4.5 20.6H27.5V22.5C27.5 24.7 25.7 26.5 23.5 26.5H8.5C6.3 26.5 4.5 24.7 4.5 22.5V20.6Z" fill="#0C4F3B" />
+          </svg>
+        </span>
+        <span class="nav-wordmark">
+          <span class="wm-bun">BUN</span><span class="wm-baaz">BAAZ</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./menu.html">Menu</a></li>
+        <li><a href="./bestsellers.html">Best Seller</a></li>
+        <li><a href="./adda.html" class="is-active" aria-current="page">Adda</a></li>
+        <li><a href="./reviews.html">Reviews</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-bag-nav" id="open-bag-btn" aria-label="Open your Thaila bag" aria-haspopup="dialog" aria-controls="bag-drawer">
+          <span class="bag-nav-label" id="nav-bag-label">THAILA</span>
+          <span class="bag-nav-count" id="nav-bag-count">0</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="./index.html">HOME</a>
+    <a href="./menu.html">MENU</a>
+    <a href="./bestsellers.html">BEST SELLER</a>
+    <a href="./adda.html" class="is-current">ADDA</a>
+    <a href="./reviews.html">REVIEWS</a>
+  </div>
+
+  <main>
+    <!-- ==================== ACT 1: FLAGSHIP ADDA STAGE ==================== -->
+    <section class="adda-hero-wrap" aria-label="Flagship Adda Locations">
+      <div class="adda-hero-stage">
+        <div class="adda-hero-grid">
+          <div class="adda-info">
+            <div class="adda-switcher" role="tablist" aria-label="Choose Flagship Adda">
+              <button type="button" class="city-chip is-active" data-city="cyberhub" role="tab" aria-selected="true">01 CYBERHUB &middot; GGM</button>
+              <button type="button" class="city-chip" data-city="indiranagar" role="tab" aria-selected="false">02 12TH MAIN &middot; BLR</button>
+              <button type="button" class="city-chip" data-city="bandra" role="tab" aria-selected="false">03 PALI HILL &middot; BOM</button>
+            </div>
+
+            <h1 class="adda-title" id="city-title">CYBERHUB <span>ADDA</span></h1>
+            <p class="adda-hi" id="city-hi" lang="hi">असली अड्डा &middot; गुरुग्राम</p>
+            <p class="adda-spot-line" id="city-address">DLF CyberHub Promenade &middot; Open till 03:00 AM</p>
+
+            <div class="adda-cta-row">
+              <button type="button" class="btn-booth-hero" id="open-booth-btn">BOOK A BOOTH</button>
+              <a href="#squad-boxes" class="btn-pickup-hero">SQUAD BOXES &darr;</a>
+            </div>
+          </div>
+
+          <div class="adda-visual">
+            <div class="adda-arch-frame">
+              <div class="adda-arch-inner">
+                <img
+                  src="./assets/adda/adda-cyberhub.jpg"
+                  alt="BUNBAAZ CyberHub Adda emerald tile booths and open iron tawa grill"
+                  class="adda-arch-photo"
+                  id="city-photo"
+                />
+              </div>
+
+              <div class="adda-late-seal" aria-hidden="true">
+                <svg viewBox="0 0 100 100">
+                  <polygon points="50,2 59,12 72,7 75,20 88,21 85,34 97,41 88,52 96,63 83,68 85,81 72,80 68,93 56,86 47,97 40,86 27,92 25,79 12,80 15,67 3,60 12,49 4,38 17,33 15,20 28,21 32,8 44,15" fill="#DDF757" />
+                </svg>
+                <span class="als-top" id="seal-top">3 AM</span>
+                <span class="als-bot">LATE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2: THIS WEEK AT THE ADDA ==================== -->
+    <section class="lineup-section" id="lineup" aria-label="This Week at the Adda">
+      <div class="lineup-inner">
+        <div class="lineup-head">
+          <div class="lineup-title-group">
+            <h2 class="lineup-title">ADDA <span>LINEUP</span></h2>
+            <span class="lineup-hi" lang="hi">ताज़ा माहौल</span>
+          </div>
+
+          <div class="lineup-filter-bar" role="tablist" aria-label="Filter Adda Events and Drops">
+            <button type="button" class="lf-tab is-active" data-lfilter="all" role="tab" aria-selected="true">ALL</button>
+            <button type="button" class="lf-tab" data-lfilter="nights" role="tab" aria-selected="false">LIVE NIGHTS</button>
+            <button type="button" class="lf-tab" data-lfilter="drops" role="tab" aria-selected="false">SECRET DROPS</button>
+          </div>
+        </div>
+
+        <div class="lineup-grid" id="lineup-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3: YAARON KI DAAWAT — SQUAD BOXES ==================== -->
+    <section class="squad-section" id="squad-boxes" aria-label="Squad Boxes and Party Combos">
+      <div class="squad-inner">
+        <div class="squad-head">
+          <div>
+            <h2 class="squad-title">SQUAD <span>BOXES</span></h2>
+            <p class="squad-hi" lang="hi">यारों की दावत &middot; फ़ुल तड़का</p>
+          </div>
+          <a href="./menu.html" class="btn-full-menu">FULL MENU &rarr;</a>
+        </div>
+
+        <div class="squad-grid" id="squad-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <div class="checker-trim" aria-hidden="true"></div>
+  <footer class="mini-footer">
+    <div class="mini-footer-inner">
+      <a href="./index.html" class="footer-brand" aria-label="BUNBAAZ Home">
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 32 28" fill="none">
+            <path d="M3 13C3 6.2 8.8 2 16 2C23.2 2 29 6.2 29 13H3Z" fill="#FF4D15" />
+            <rect x="11" y="6.2" width="2.8" height="1.5" rx="0.75" transform="rotate(-18 11 6.2)" fill="#FAF1DF" />
+            <rect x="15.2" y="4.8" width="2.8" height="1.5" rx="0.75" fill="#FAF1DF" />
+            <rect x="19.8" y="6.6" width="2.8" height="1.5" rx="0.75" transform="rotate(18 19.8 6.6)" fill="#FAF1DF" />
+            <rect x="2" y="15" width="28" height="3.6" rx="1.8" fill="#DDF757" />
+            <path d="M4.5 20.6H27.5V22.5C27.5 24.7 25.7 26.5 23.5 26.5H8.5C6.3 26.5 4.5 24.7 4.5 22.5V20.6Z" fill="#F9EFDB" />
+          </svg>
+        </span>
+        <span class="footer-wordmark"><span class="fw-bun">BUN</span><span class="fw-baaz">BAAZ</span></span>
+      </a>
+      <p class="footer-note">Part 04 &middot; The Adda &mdash; Open late till 03:00 AM across CyberHub, Indiranagar &amp; Bandra.</p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bag Bar -->
+  <div class="mobile-bag-bar" id="mobile-bag-bar" hidden>
+    <div class="mbb-left">
+      <strong id="mbb-summary">0 items &middot; ₹0</strong>
+      <span>Fresh in 12 min</span>
+    </div>
+    <button type="button" class="mbb-btn" id="mbb-open-btn">VIEW THAILA &rarr;</button>
+  </div>
+
+  <!-- Booth Booking Modal -->
+  <div class="booth-modal-backdrop" id="booth-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="booth-modal-title">
+    <div class="booth-modal">
+      <div class="bm-head">
+        <div>
+          <h2 class="bm-title" id="booth-modal-title">BOOK A BOOTH</h2>
+          <p class="bm-sub" id="bm-sub-city">DLF CyberHub &middot; Hold table for 15 min free</p>
+        </div>
+        <button type="button" class="bm-close" id="booth-close-btn" aria-label="Close booth modal">&times;</button>
+      </div>
+
+      <form id="booth-form">
+        <div class="bm-field">
+          <span class="bm-label">Select Adda</span>
+          <div class="bm-pills" id="bm-city-pills">
+            <button type="button" class="bm-pill is-selected" data-bcity="CyberHub, Gurugram">CyberHub</button>
+            <button type="button" class="bm-pill" data-bcity="Indiranagar, Bengaluru">Indiranagar</button>
+            <button type="button" class="bm-pill" data-bcity="Bandra, Mumbai">Bandra</button>
+          </div>
+        </div>
+
+        <div class="bm-field">
+          <span class="bm-label">Squad Size</span>
+          <div class="bm-pills" id="bm-size-pills">
+            <button type="button" class="bm-pill" data-bsize="2 Guests">2 Guests</button>
+            <button type="button" class="bm-pill is-selected" data-bsize="4 Guests">4 Guests</button>
+            <button type="button" class="bm-pill" data-bsize="6 Guests">6 Guests</button>
+            <button type="button" class="bm-pill" data-bsize="8+ Crew">8+ Crew</button>
+          </div>
+        </div>
+
+        <div class="bm-field">
+          <span class="bm-label">Arrival Slot Tonight</span>
+          <div class="bm-pills" id="bm-slot-pills">
+            <button type="button" class="bm-pill" data-bslot="08:00 PM">08:00 PM</button>
+            <button type="button" class="bm-pill is-selected" data-bslot="09:30 PM">09:30 PM</button>
+            <button type="button" class="bm-pill" data-bslot="11:30 PM">11:30 PM</button>
+            <button type="button" class="bm-pill" data-bslot="01:00 AM">01:00 AM</button>
+          </div>
+        </div>
+
+        <div class="bm-field">
+          <label class="bm-label" for="booth-guest-name">Your Name</label>
+          <input type="text" id="booth-guest-name" class="bm-input" placeholder="e.g. Kabir" maxlength="36" required />
+        </div>
+
+        <button type="submit" class="bm-submit">LOCK MY BOOTH &rarr;</button>
+      </form>
+
+      <div class="bm-pass" id="booth-pass-view" hidden>
+        <span class="bm-pass-badge" id="bm-pass-code">ADDA PASS #BNZ-408</span>
+        <h3 id="bm-pass-title">BOOTH HELD FOR KABIR</h3>
+        <p id="bm-pass-detail">4 Guests &middot; CyberHub, Gurugram &middot; 09:30 PM</p>
+        <button type="button" class="bm-submit" id="booth-done-btn">DONE &mdash; SEE YOU ON THE TAWA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHARED QUICK-CUSTOMIZE MODAL ==================== -->
+  <div class="modal-backdrop" id="custom-modal-backdrop" aria-hidden="true">
+    <div class="custom-modal" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+      <button type="button" class="modal-close" id="custom-modal-close" aria-label="Close customize dialog">&times;</button>
+      <div class="cm-hero">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" id="cm-img" />
+        <span class="fssai-pill" id="cm-fssai"></span>
+      </div>
+      <div class="cm-body">
+        <h2 class="cm-title" id="custom-modal-title">Dish Name</h2>
+        <p class="cm-desc" id="cm-desc"></p>
+
+        <div class="cm-addons-block">
+          <div class="cm-addons-head">
+            <span>ADD EXTRA TADKA</span>
+            <small>Optional</small>
+          </div>
+          <div class="cm-addons-list" id="cm-addons-list"></div>
+        </div>
+
+        <button type="button" class="cm-submit" id="cm-submit-btn">
+          <span>ADD TO THAILA</span>
+          <strong id="cm-total-price">₹100</strong>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHARED SLIDE-OVER BAG DRAWER (YOUR THAILA) ==================== -->
+  <div class="drawer-backdrop" id="bag-drawer-backdrop" aria-hidden="true">
+    <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title">
+      <div class="bd-top">
+        <div class="bd-head">
+          <div>
+            <h2 class="bd-head-title" id="bag-drawer-title">YOUR <span>THAILA</span></h2>
+            <p class="bd-head-sub" id="bd-head-sub">0 items &middot; Ready in 12 min hot</p>
+          </div>
+          <button type="button" class="bd-close" id="close-bag-btn" aria-label="Close bag drawer">&times;</button>
+        </div>
+
+        <div class="bd-progress" id="bd-progress">
+          <div class="bd-prog-text">
+            <span id="bd-prog-msg">Add <b>₹299</b> for FREE delivery</span>
+            <span id="bd-prog-ratio">₹0 / ₹299</span>
+          </div>
+          <div class="bd-bar"><div class="bd-bar-fill" id="bd-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="bd-body" id="bd-body"></div>
+
+      <div class="bd-foot" id="bd-foot">
+        <form class="promo-row" id="promo-form">
+          <input
+            type="text"
+            id="promo-input"
+            placeholder="Promo code (try TADKA10)"
+            aria-label="Enter promo code"
+            autocomplete="off"
+          />
+          <button type="submit" class="promo-apply" id="promo-apply-btn">APPLY</button>
+        </form>
+        <div class="promo-applied-chip" id="promo-applied-chip" hidden>
+          <span id="promo-applied-text"></span>
+          <button type="button" id="promo-remove-btn" aria-label="Remove promo code">&times;</button>
+        </div>
+
+        <div class="bill-rows">
+          <div class="bill-row"><span>Item Total</span><span id="bill-subtotal">₹0</span></div>
+          <div class="bill-row is-discount" id="bill-discount-row" hidden>
+            <span id="bill-discount-label">Promo Discount</span>
+            <span id="bill-discount-val">-₹0</span>
+          </div>
+          <div class="bill-row"><span>Tawa Delivery</span><span id="bill-delivery">FREE</span></div>
+          <div class="bill-row total"><span>To Pay</span><span id="bill-total">₹0</span></div>
+        </div>
+
+        <button type="button" class="place-btn" id="place-order-btn">
+          <span>PLACE ORDER &middot; 12 MIN</span>
+          <span id="place-order-total">₹0 &rarr;</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
+
+  <!-- Local scripts render instantly; CDN motion scripts enhance progressively -->
+  <script src="./js/menu-data.js" defer></script>
+  <script src="./js/thaila-ui.js?v=5" defer></script>
+  <script src="./js/adda.js?v=2" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,898 @@
+/* ==========================================================================
+   BUNBAAZ (बनबाज़) — Best Sellers Page Styles (Part 03)
+   Shared Header, Footer, Bag Drawer & Customize Modal live in styles/menu.css
+   ========================================================================== */
+
+/* ==========================================================================
+   1. ACT 1 — CROWN HERO SPOTLIGHT (#1 PICK IN TADKA FIRE CHAKRA HALO)
+   ========================================================================== */
+.bs-hero-wrap {
+  max-width: var(--container-site);
+  margin: 0 auto;
+  padding: 14px 28px 28px;
+}
+
+.bs-hero-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 28% 54%, rgba(22, 107, 81, 0.56) 0%, transparent 56%),
+    linear-gradient(122deg, var(--color-forest) 0%, #093B2C 58%, #06251C 100%);
+  padding: clamp(26px, 3.6vw, 40px) clamp(24px, 4vw, 52px);
+  color: var(--color-cream);
+  box-shadow: 0 22px 48px rgba(8, 46, 35, 0.16);
+}
+
+@media (min-width: 861px) {
+  .bs-hero-stage {
+    height: 468px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.bs-hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23F9EFDB' stroke-opacity='0.075' stroke-width='1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.bs-hero-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: clamp(24px, 4.4vw, 56px);
+  align-items: center;
+}
+
+.spotlight-visual {
+  position: relative;
+  height: clamp(300px, 34vw, 376px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fire-halo {
+  position: relative;
+  width: clamp(245px, 26vw, 324px);
+  height: clamp(245px, 26vw, 324px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 44%, var(--color-fire-glow) 0%, var(--color-fire) 62%, var(--color-fire-deep) 100%);
+  box-shadow:
+    0 0 0 12px rgba(255, 77, 21, 0.18),
+    0 0 0 26px rgba(221, 247, 87, 0.09),
+    0 26px 52px rgba(0, 0, 0, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fire-halo::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(249, 239, 219, 0.42);
+  pointer-events: none;
+}
+
+.spotlight-burger {
+  position: relative;
+  z-index: 3;
+  width: clamp(285px, 32vw, 386px);
+  max-height: clamp(245px, 29vw, 340px);
+  object-fit: contain;
+  filter: drop-shadow(0 26px 28px rgba(8, 24, 18, 0.48));
+  will-change: transform;
+}
+
+.rank-seal {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  z-index: 6;
+  width: clamp(76px, 8vw, 94px);
+  height: clamp(76px, 8vw, 94px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.34));
+  pointer-events: none;
+}
+
+.rank-seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rank-seal span {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 0.86;
+  text-align: center;
+}
+
+.seal-num {
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+}
+
+.seal-lbl {
+  font-size: clamp(0.86rem, 1.2vw, 1.05rem);
+  letter-spacing: 0.04em;
+}
+
+/* Right Command Column */
+.spotlight-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+@media (min-width: 821px) {
+  .spotlight-info {
+    align-self: stretch;
+    padding-top: 16px;
+  }
+}
+
+.rank-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rank-chip {
+  border: 1px solid rgba(249, 239, 219, 0.24);
+  background: rgba(8, 46, 35, 0.56);
+  color: rgba(249, 239, 219, 0.84);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-bounce);
+}
+
+.rank-chip:hover {
+  border-color: rgba(221, 247, 87, 0.55);
+  color: var(--color-cream);
+}
+
+.rank-chip.is-active {
+  background: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-ink);
+}
+
+.spot-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bs-hero-stage .fssai-pill {
+  background: rgba(8, 28, 21, 0.72);
+  color: var(--color-cream);
+  border: 1px solid rgba(249, 239, 219, 0.22);
+}
+
+.heat-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-fire);
+  color: #FFFDF8;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heat-pill[hidden] {
+  display: none;
+}
+
+.spot-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.spot-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3.3rem, 5.8vw, 5.2rem);
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+}
+
+.spot-title span {
+  color: var(--color-lime);
+}
+
+.spot-hi {
+  font-family: var(--font-hero-devanagari);
+  font-weight: 900;
+  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  color: var(--color-fire);
+  line-height: 1.05;
+}
+
+.spot-action-row {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.spot-price {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.4rem, 3.6vw, 3.1rem);
+  line-height: 0.9;
+  color: var(--color-lime);
+  margin-right: 4px;
+}
+
+.btn-add-hero {
+  border: none;
+  background: var(--color-fire);
+  color: #FFFDF8;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 26px rgba(255, 77, 21, 0.34);
+  transition: transform 0.22s var(--ease-bounce), background-color 0.2s ease;
+}
+
+.btn-add-hero:hover {
+  transform: translateY(-2px);
+  background: var(--color-fire-deep);
+}
+
+.spot-cta-slot .stepper {
+  height: 46px;
+  padding: 4px;
+  gap: 8px;
+  background: var(--color-lime);
+  border: 1.5px solid var(--color-ink);
+}
+
+.spot-cta-slot .stepper-btn {
+  width: 36px;
+  height: 36px;
+  background: var(--color-ink);
+  color: var(--color-lime);
+  font-size: 1.1rem;
+}
+
+.spot-cta-slot .stepper-qty {
+  color: var(--color-ink);
+  font-size: 0.98rem;
+  min-width: 24px;
+}
+
+.btn-custom-hero {
+  border: 1.5px solid rgba(249, 239, 219, 0.36);
+  background: rgba(8, 46, 35, 0.45);
+  color: var(--color-cream);
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-custom-hero:hover {
+  background: rgba(249, 239, 219, 0.14);
+  border-color: var(--color-lime);
+}
+
+/* ==========================================================================
+   2. ACT 2 — CHICKEN EGG BURGER EXPLODED INGREDIENTS DIAGRAM
+   ========================================================================== */
+.anatomy-section {
+  position: relative;
+  padding: 24px 28px 34px;
+  scroll-margin-top: 72px;
+  background-image:
+    linear-gradient(to right, rgba(12, 79, 59, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 79, 59, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.anatomy-inner {
+  max-width: calc(var(--container-site) - 56px);
+  margin: 0 auto;
+}
+
+.anatomy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid rgba(12, 79, 59, 0.14);
+}
+
+.anatomy-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.anatomy-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.15rem, 3.3vw, 3.1rem);
+  line-height: 0.88;
+  color: var(--color-forest);
+  text-transform: uppercase;
+}
+
+.anatomy-title span {
+  color: var(--color-fire);
+}
+
+.anatomy-dish-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-forest);
+  color: var(--color-lime);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.anatomy-quick-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--color-surface-pure);
+  border: 1.25px solid rgba(12, 79, 59, 0.15);
+  border-radius: var(--radius-pill);
+  padding: 6px 8px 6px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.hot-pill-inline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  color: var(--color-fire);
+  line-height: 1;
+}
+
+.aqb-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* White Architectural Canvas Card */
+.diagram-card {
+  position: relative;
+  background: var(--color-surface-pure);
+  border: 1.5px solid rgba(12, 79, 59, 0.14);
+  border-radius: 26px;
+  padding: 20px clamp(20px, 3vw, 40px);
+  box-shadow: 0 14px 36px rgba(8, 46, 35, 0.06);
+  overflow: hidden;
+}
+
+.diagram-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 77, 21, 0.05) 0%, rgba(221, 247, 87, 0.04) 36%, transparent 70%);
+}
+
+.diagram-stage {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  height: 520px;
+  margin: 0 auto;
+}
+
+.exploded-stack-wrap {
+  position: relative;
+  width: 217px;
+  height: 520px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+.exploded-ambient-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 260px;
+  height: 410px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255, 196, 108, 0.22) 0%, rgba(255, 77, 21, 0.08) 45%, transparent 74%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.exploded-stack-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(8, 46, 35, 0.14));
+}
+
+.mobile-layer-pins {
+  display: none;
+}
+
+.diagram-callouts {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.diagram-row {
+  position: absolute;
+  top: var(--row-y);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  padding: 6px 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.diagram-row.is-left {
+  left: 0;
+  right: calc(50% + var(--x-anchor));
+  flex-direction: row;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.diagram-row.is-right {
+  left: calc(50% + var(--x-anchor));
+  right: 0;
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.diagram-dot {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-forest);
+  border: 2px solid var(--color-surface-pure);
+  box-shadow: 0 0 0 1.5px var(--color-forest);
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ease-bounce), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.diagram-row.is-active .diagram-dot,
+.diagram-row:hover .diagram-dot {
+  transform: scale(1.28);
+  background: var(--color-fire);
+  box-shadow: 0 0 0 4px rgba(255, 77, 21, 0.22);
+}
+
+.diagram-line {
+  flex: 1;
+  min-width: 44px;
+  height: 0;
+  border-top: 2px dashed rgba(12, 79, 59, 0.34);
+  transition: border-color 0.2s ease, border-style 0.2s ease;
+}
+
+.diagram-row.is-active .diagram-line,
+.diagram-row:hover .diagram-line {
+  border-top: 2px solid var(--color-fire);
+}
+
+.diagram-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+  max-width: 248px;
+  transition: transform 0.22s var(--ease-snappy);
+}
+
+.diagram-row.is-left:hover .diagram-label,
+.diagram-row.is-left.is-active .diagram-label {
+  transform: translateX(-4px);
+}
+
+.diagram-row.is-right:hover .diagram-label,
+.diagram-row.is-right.is-active .diagram-label {
+  transform: translateX(4px);
+}
+
+.diagram-label strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.22rem, 1.7vw, 1.56rem);
+  line-height: 0.94;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+  transition: color 0.2s ease;
+}
+
+.diagram-row.is-active .diagram-label strong,
+.diagram-row:hover .diagram-label strong {
+  color: var(--color-fire);
+}
+
+.diagram-label span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+   3. ACT 3 — CROWD FAVORITES PODIUM (#01 - #04 ON TADKA FIRE)
+   ========================================================================== */
+.podium-section {
+  position: relative;
+  background: var(--grad-hero-fire);
+  padding: 58px 28px 68px;
+  overflow: hidden;
+}
+
+.podium-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23F9EFDB' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M40 4 L76 40 L40 76 L4 40 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.podium-inner {
+  position: relative;
+  z-index: 2;
+  max-width: calc(var(--container-site) - 56px);
+  margin: 0 auto;
+}
+
+.podium-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.podium-head-left {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.podium-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.8rem, 4.6vw, 4.2rem);
+  line-height: 0.86;
+  color: var(--color-cream);
+  text-transform: uppercase;
+}
+
+.podium-title span {
+  color: var(--color-lime);
+}
+
+.podium-hi {
+  font-family: var(--font-hindi-ui);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: rgba(249, 239, 219, 0.86);
+}
+
+.podium-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-forest);
+  color: var(--color-lime);
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px rgba(8, 46, 35, 0.25);
+  transition: transform 0.22s var(--ease-bounce), background-color 0.2s ease;
+}
+
+.podium-menu-btn:hover {
+  transform: translateY(-2px);
+  background: var(--color-ink);
+}
+
+.podium-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.podium-card {
+  position: relative;
+  background: var(--color-surface-pure);
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid rgba(8, 46, 35, 0.14);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 16px 34px rgba(96, 20, 4, 0.22);
+  transition: transform 0.28s var(--ease-snappy), box-shadow 0.28s ease;
+}
+
+.podium-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 44px rgba(80, 16, 2, 0.3);
+}
+
+.podium-card.in-bag {
+  border-color: var(--color-lime);
+}
+
+.podium-card .dish-body {
+  flex: 1;
+  justify-content: space-between;
+}
+
+.podium-rank {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 5;
+  background: var(--color-lime);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 5px 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-forest);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.24);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .podium-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .diagram-row {
+    gap: 10px;
+  }
+  .diagram-line {
+    min-width: 28px;
+  }
+  .diagram-label {
+    max-width: 190px;
+  }
+}
+
+@media (max-width: 960px) {
+  .diagram-stage {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .exploded-stack-wrap {
+    width: 236px;
+    height: 566px;
+  }
+  .mobile-layer-pins {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+  }
+  .m-pin {
+    position: absolute;
+    top: var(--row-y);
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--color-surface-pure);
+    background: var(--color-forest);
+    color: var(--color-lime);
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(8, 46, 35, 0.28);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .m-pin.is-left { left: -12px; }
+  .m-pin.is-right { right: -12px; }
+  .m-pin.is-active {
+    background: var(--color-fire);
+    color: #FFFDF8;
+    transform: translateY(-50%) scale(1.16);
+  }
+  .diagram-callouts {
+    position: static;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    pointer-events: auto;
+  }
+  .diagram-row {
+    position: static;
+    transform: none;
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 16px;
+    background: var(--color-paper);
+    border: 1.25px solid rgba(12, 79, 59, 0.14);
+    text-align: left !important;
+    justify-content: flex-start !important;
+  }
+  .diagram-row.is-active {
+    background: var(--color-forest);
+    border-color: var(--color-forest);
+  }
+  .diagram-row.is-active .diagram-label strong {
+    color: var(--color-lime);
+  }
+  .diagram-row.is-active .diagram-label span {
+    color: rgba(249, 239, 219, 0.84);
+  }
+  .diagram-line,
+  .diagram-dot {
+    display: none;
+  }
+  .diagram-label {
+    max-width: 100%;
+    transform: none !important;
+  }
+  .diagram-label strong::before {
+    content: attr(data-num) " · ";
+    color: var(--color-fire);
+  }
+  .diagram-row.is-active .diagram-label strong::before {
+    color: #FFFDF8;
+  }
+}
+
+@media (max-width: 820px) {
+  .bs-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .spotlight-visual {
+    height: 270px;
+  }
+  .fire-halo {
+    width: 236px;
+    height: 236px;
+  }
+  .spotlight-burger {
+    width: 266px;
+    max-height: 226px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bs-hero-wrap {
+    padding: 10px 14px 20px;
+  }
+  .bs-hero-stage {
+    border-radius: 24px;
+    padding: 24px 18px 28px;
+  }
+  .rank-seal {
+    width: 72px;
+    height: 72px;
+    top: 4px;
+    right: 8px;
+  }
+  .anatomy-section {
+    padding: 34px 14px 44px;
+  }
+  .anatomy-inner,
+  .podium-inner {
+    max-width: 100%;
+  }
+  .diagram-card {
+    padding: 22px 16px;
+    border-radius: 22px;
+  }
+  .exploded-stack-wrap {
+    width: 210px;
+    height: 504px;
+  }
+  .diagram-callouts {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .anatomy-quick-bar {
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 10px 8px 14px;
+    gap: 8px;
+  }
+  .hot-pill-inline {
+    font-size: 1rem;
+  }
+  .aqb-actions {
+    gap: 6px;
+  }
+  .aqb-actions .btn-customize {
+    padding: 7px 11px;
+    font-size: 0.72rem;
+  }
+  .aqb-actions .btn-add {
+    padding: 8px 13px;
+    font-size: 0.75rem;
+  }
+  .podium-section {
+    padding: 38px 14px 46px;
+  }
+  .podium-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

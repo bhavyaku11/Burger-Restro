@@ -1,0 +1,1255 @@
+/* ==========================================================================
+   BUNBAAZ (बनबाज़) — Landing Page Styles
+   Powered by styles/tokens.css
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2.5px solid var(--color-fire);
+  outline-offset: 3px;
+}
+
+.nav-links a:focus-visible {
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   1. TOP NAVIGATION BAR — CLEAN, RESTRAINED, STICKY
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(244, 237, 224, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 1px 0 rgba(12, 79, 59, 0.09);
+}
+
+.nav-inner {
+  max-width: var(--container-site);
+  margin: 0 auto;
+  height: 76px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.28s var(--ease-bounce);
+}
+
+.brand-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nav-brand:hover .brand-mark {
+  transform: translateY(-2px) rotate(-6deg);
+}
+
+.nav-wordmark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.1rem;
+  line-height: 0.95;
+  letter-spacing: 0.015em;
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.wm-bun {
+  color: var(--color-forest);
+}
+
+.wm-baaz {
+  color: var(--color-fire);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  opacity: 0.78;
+  padding: 6px 0;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-active {
+  opacity: 1;
+  color: var(--color-forest);
+}
+
+.nav-links a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-fire);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--color-forest);
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   2. HERO STAGE — MONUMENTAL POSTER FRAME (NO EXTRA TEXT)
+   ========================================================================== */
+.hero-wrap {
+  max-width: var(--container-site);
+  margin: 0 auto;
+  padding: 4px 28px 28px;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(560px, calc(100svh - 116px), 740px);
+  background: var(--grad-hero-fire);
+  border-radius: 34px;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 24px 58px rgba(8, 46, 35, 0.13),
+    inset 0 0 0 1.5px rgba(249, 239, 219, 0.16);
+}
+
+/* Silkscreen Paper Micro-Grain for Luxury Poster Tactility */
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Bespoke Architectural Jaipur Jaali Geometric Octagon-Star Lattice */
+.hero-jaali-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Cg fill='none' stroke='%23F9EFDB' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M46 4 L88 46 L46 88 L4 46 Z'/%3E%3Cpath d='M46 19 L73 46 L46 73 L19 46 Z' stroke-opacity='0.10'/%3E%3Cpath d='M0 0 L19 19 M92 0 L73 19 M0 92 L19 73 M92 92 L73 73' stroke-opacity='0.12'/%3E%3Ccircle cx='46' cy='46' r='3.5' stroke-opacity='0.18'/%3E%3C/g%3E%3Ccircle cx='46' cy='4' r='1.5' fill='%23DDF757' fill-opacity='0.22'/%3E%3Ccircle cx='4' cy='46' r='1.5' fill='%23DDF757' fill-opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 92px 92px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 52%, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.95) 72%, rgba(0,0,0,1) 100%);
+  mask-image: radial-gradient(ellipse 88% 88% at 50% 52%, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.95) 72%, rgba(0,0,0,1) 100%);
+}
+
+/* Bespoke Chakra Sun-Halo & Corner Architecture SVG */
+.hero-architecture-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Giant 2-Word Heavy Devanagari Display Sans-Serif (Poppins 900 Black) */
+.hero-display-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(14px, 2.2vh, 28px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-giant-title {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 3.2vw, 48px);
+  padding: 0 clamp(20px, 3vw, 44px);
+  font-family: var(--font-hero-devanagari);
+  font-weight: 900;
+  font-size: clamp(7rem, 15.4vw, 14.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-lime);
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-giant-title .word-left,
+.hero-giant-title .word-right {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Centerpiece Maharani Cream Arch + Floating Hero Burger */
+.hero-arch-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: clamp(325px, 37vw, 480px);
+  height: clamp(335px, 66%, 485px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-arch-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 85% at 50% 42%, #FFFDF8 0%, var(--color-cream) 78%, #F2E4C8 100%);
+  border-radius: 999px 999px 0 0;
+  border: 3px solid var(--color-forest);
+  border-bottom: none;
+  box-shadow:
+    0 -14px 44px rgba(8, 46, 35, 0.22),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Double Mehraab Inner Architectural Hairline */
+.hero-arch-bg::after {
+  content: "";
+  position: absolute;
+  inset: 11px 11px 0 11px;
+  border-radius: 999px 999px 0 0;
+  border: 1.25px solid rgba(12, 79, 59, 0.2);
+  border-bottom: none;
+  pointer-events: none;
+}
+
+/* Luxury Diamond Finial Crest at Arch Apex */
+.arch-crest {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: var(--color-fire);
+  border: 2px solid var(--color-cream);
+  z-index: 3;
+  box-shadow: 0 0 0 1px rgba(12, 79, 59, 0.25);
+}
+
+.hero-burger-parallax {
+  position: relative;
+  z-index: 2;
+  width: 108%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  will-change: transform;
+}
+
+.hero-burger-stage {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.hero-burger-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 28px rgba(8, 46, 35, 0.22));
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-burger-shadow {
+  width: 66%;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(8, 46, 35, 0.28) 0%, rgba(8, 46, 35, 0) 72%);
+  margin-top: -18px;
+  pointer-events: none;
+}
+
+/* Bottom-Left Organic Cream Cutout + Social Proof Pill */
+.hero-corner-cutout {
+  position: absolute;
+  left: -1px;
+  bottom: -1px;
+  z-index: 7;
+  width: clamp(248px, 26vw, 326px);
+  height: clamp(92px, 15vh, 118px);
+  background: var(--bg-canvas);
+  border-radius: 0 92px 0 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 24px 16px 14px;
+}
+
+.rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-lime);
+  color: var(--color-ink);
+  padding: 7px 15px 7px 8px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 16px rgba(8, 46, 35, 0.09);
+}
+
+.avatar-stack {
+  display: flex;
+  align-items: center;
+}
+
+.avatar-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--color-lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--color-cream);
+  margin-left: -8px;
+}
+
+.avatar-dot:first-child {
+  margin-left: 0;
+  background: var(--color-forest);
+}
+
+.avatar-dot:nth-child(2) {
+  background: var(--color-fire);
+}
+
+.avatar-dot:nth-child(3) {
+  background: var(--color-ink);
+}
+
+.rating-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.rating-stars {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-forest);
+  letter-spacing: 0.02em;
+}
+
+.rating-stars span {
+  color: var(--color-forest);
+  letter-spacing: 1px;
+  margin-left: 2px;
+}
+
+.rating-sub {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  opacity: 0.78;
+}
+
+/* Bottom-Right Loud Circular CTA Badge */
+.hero-circle-cta {
+  position: absolute;
+  right: clamp(24px, 3.6vw, 48px);
+  bottom: clamp(22px, 3.6vw, 42px);
+  z-index: 8;
+  width: clamp(114px, 11vw, 144px);
+  height: clamp(114px, 11vw, 144px);
+  border-radius: 50%;
+  border: none;
+  background: var(--color-lime);
+  color: var(--color-forest);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 14px 32px rgba(8, 46, 35, 0.22);
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.hero-circle-cta:hover {
+  background: var(--color-ink);
+  color: var(--color-lime);
+  box-shadow: 0 18px 40px rgba(8, 46, 35, 0.34);
+}
+
+.cta-main {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.8rem, 2.5vw, 2.35rem);
+  line-height: 0.86;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  text-align: center;
+}
+
+.cta-hi {
+  font-family: var(--font-hindi-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   3. FULL-BLEED DEEP FOREST KINETIC MARQUEE RIBBON
+   ========================================================================== */
+.marquee-band {
+  width: 100%;
+  background: var(--color-forest);
+  padding: 15px 0;
+  overflow: hidden;
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.marquee-inner {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.marquee-item {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  white-space: nowrap;
+}
+
+.marquee-item.is-hi {
+  font-family: var(--font-hindi-condensed);
+  font-weight: 700;
+  font-size: clamp(1.55rem, 2.4vw, 2.1rem);
+  color: var(--color-cream);
+}
+
+.marquee-sep {
+  color: var(--color-fire);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   4. FULL-BLEED CINEMATIC FLAME-CRAFT PHILOSOPHY (SINGLE VIEWPORT)
+   ========================================================================== */
+.flame-story {
+  position: relative;
+  width: 100%;
+  height: clamp(540px, calc(100svh - 76px), 700px);
+  background: #061D16;
+  overflow: hidden;
+  isolation: isolate;
+  scroll-margin-top: 76px;
+}
+
+.flame-bg-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.flame-bg-img {
+  position: absolute;
+  top: -5%;
+  left: 0;
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  object-position: 68% 52%;
+  will-change: transform;
+}
+
+/* Editorial Contrast Scrim — Keeps Left Typography Razor-Clear & Right Flame Glowing */
+.flame-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(6, 29, 22, 0.94) 0%,
+    rgba(6, 29, 22, 0.78) 38%,
+    rgba(6, 29, 22, 0.22) 66%,
+    rgba(6, 29, 22, 0.32) 100%
+  );
+}
+
+.flame-inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-site);
+  height: 100%;
+  margin: 0 auto;
+  padding: clamp(36px, 5.2vh, 56px) 28px clamp(32px, 4.4vh, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flame-center {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3vh, 30px);
+  max-width: 640px;
+}
+
+.flame-headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.2rem, 8.2vw, 7.6rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-cream);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+
+.line-inner {
+  display: block;
+  will-change: transform;
+}
+
+.line-inner.is-lime {
+  color: var(--color-lime);
+}
+
+.flame-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  border-left: 3px solid var(--color-fire);
+}
+
+.flame-lead {
+  font-family: var(--font-ui);
+  font-size: clamp(1.12rem, 1.65vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(249, 239, 219, 0.92);
+}
+
+.flame-punch {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.45rem, 2.2vw, 2.05rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-fire);
+  line-height: 1.05;
+}
+
+/* ==========================================================================
+   5. SECTION 3 — 12-MINUTE INTERACTIVE CRAVING TIMELINE (SINGLE VIEWPORT)
+   ========================================================================== */
+.journey-section {
+  max-width: var(--container-site);
+  margin: 0 auto;
+  min-height: clamp(560px, calc(100svh - 76px), 700px);
+  padding: clamp(44px, 6vh, 68px) 28px;
+  display: flex;
+  align-items: center;
+  scroll-margin-top: 76px;
+}
+
+/* Main 2-Column Split: Unified Headline + Timeline Left | Full-Height Moment Card Right */
+.journey-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.24fr 0.92fr;
+  gap: clamp(32px, 4.8vw, 68px);
+  align-items: center;
+}
+
+.timeline-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(24px, 3vh, 32px);
+}
+
+.journey-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid rgba(12, 79, 59, 0.14);
+}
+
+.journey-headline {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.85rem, 5.1vw, 4.35rem);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+.journey-headline .is-fire {
+  color: var(--color-fire);
+  white-space: nowrap;
+}
+
+/* Interactive Lunch / Midnight Switcher */
+.moment-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-surface-pure);
+  border: 1.5px solid rgba(12, 79, 59, 0.16);
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+}
+
+.moment-tab {
+  border: none;
+  background: transparent;
+  color: var(--color-forest);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.moment-tab:hover {
+  background: rgba(12, 79, 59, 0.07);
+}
+
+.moment-tab.is-active {
+  background: var(--color-forest);
+  color: var(--color-lime);
+}
+
+.timeline-list {
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Exact Center-Aligned Vertical Spine Outside the Card Pill (Zero Overlap) */
+.timeline-step:not(:first-child)::before,
+.timeline-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  transform: translateX(-50%);
+  width: 2px;
+  background: rgba(12, 79, 59, 0.22);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.timeline-step:not(:first-child)::before {
+  top: -5px;
+  bottom: calc(50% + 7px);
+}
+
+.timeline-step:not(:last-child)::after {
+  top: calc(50% + 7px);
+  bottom: -5px;
+}
+
+.timeline-step.is-active::before {
+  background: linear-gradient(to bottom, rgba(12, 79, 59, 0.22) 0%, var(--color-fire) 100%);
+}
+
+.step-dot {
+  width: 14px;
+  height: 14px;
+  justify-self: center;
+  align-self: center;
+  border-radius: 50%;
+  background: var(--bg-canvas);
+  border: 2.5px solid var(--color-forest);
+  position: relative;
+  z-index: 2;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s var(--ease-bounce);
+}
+
+.step-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 20px;
+  border-radius: 18px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, transform 0.2s ease;
+}
+
+.timeline-step:not(.is-active) .step-card:hover {
+  background: rgba(255, 253, 248, 0.72);
+  border-color: rgba(12, 79, 59, 0.12);
+}
+
+.step-time {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.2rem;
+  line-height: 0.9;
+  color: var(--color-forest);
+  letter-spacing: 0.01em;
+}
+
+.step-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  line-height: 1.25;
+}
+
+/* Active / Climax Beat Highlight */
+.timeline-step.is-active .step-card {
+  background: var(--color-surface-pure);
+  border-color: rgba(255, 77, 21, 0.26);
+  box-shadow: var(--shadow-card);
+}
+
+.timeline-step.is-active .step-dot {
+  background: var(--color-fire);
+  border-color: var(--color-fire);
+  box-shadow: 0 0 0 4px rgba(255, 77, 21, 0.2);
+  transform: scale(1.1);
+}
+
+.timeline-step.is-active .step-time,
+.timeline-step.is-active .step-title {
+  color: var(--color-fire);
+}
+
+/* Right Framed Editorial Moment Card */
+.moment-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 540 / 580;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--color-ink);
+  border: 2px solid var(--color-forest);
+  box-shadow: 0 22px 48px rgba(8, 46, 35, 0.14);
+}
+
+.moment-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s var(--ease-snappy);
+}
+
+.moment-card:hover .moment-photo {
+  transform: scale(1.04);
+}
+
+.moment-timer-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--color-lime);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 16px rgba(8, 46, 35, 0.22);
+}
+
+.moment-persona {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  background: rgba(8, 46, 35, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(249, 239, 219, 0.2);
+  border-radius: 18px;
+  padding: 13px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.moment-persona strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
+  color: var(--color-lime);
+  line-height: 1;
+}
+
+.moment-persona span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(249, 239, 219, 0.85);
+}
+
+/* ==========================================================================
+   6. COMPACT DHABA CHECKER & MINIMAL CLOSING BAR
+   ========================================================================== */
+.checker-trim {
+  height: 28px;
+  width: 100%;
+  background-color: var(--color-fire);
+  background-image:
+    linear-gradient(45deg, var(--color-cream) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--color-cream) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-cream) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--color-cream) 75%);
+  background-size: 28px 28px;
+  background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+}
+
+.mini-footer {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  padding: 24px 28px;
+}
+
+.mini-footer-inner {
+  max-width: var(--container-site);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-mark-sm {
+  width: 24px;
+  height: 21px;
+}
+
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.75rem;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+
+.fw-bun {
+  color: var(--color-lime);
+}
+
+.fw-baaz {
+  color: var(--color-fire);
+}
+
+.footer-note {
+  font-size: 0.78rem;
+  color: rgba(249, 239, 219, 0.68);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   TOAST FEEDBACK (CLEAN NON-INTRUSIVE ACTION NOTICE)
+   ========================================================================== */
+.site-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border: 1.5px solid var(--color-lime);
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease-snappy);
+  z-index: 120;
+}
+
+.site-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile Nav Drawer */
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  inset: 76px 16px auto 16px;
+  z-index: 58;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: var(--shadow-lift);
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mobile-drawer.is-open {
+  display: flex;
+}
+
+.mobile-drawer a {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.85rem;
+  letter-spacing: 0.03em;
+  color: var(--color-cream);
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(249, 239, 219, 0.12);
+}
+
+.mobile-drawer a:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .hero-stage {
+    height: clamp(560px, 76svh, 680px);
+  }
+  .hero-giant-title {
+    font-size: clamp(5.8rem, 14.5vw, 10.5rem);
+    padding-top: 8px;
+  }
+  .hero-burger-parallax {
+    width: 102%;
+    margin-top: -26px;
+  }
+  .hero-corner-cutout {
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    width: auto;
+    height: auto;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+  }
+  .flame-story {
+    height: auto;
+    min-height: 540px;
+  }
+  .flame-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 29, 22, 0.9) 0%,
+      rgba(6, 29, 22, 0.68) 54%,
+      rgba(6, 29, 22, 0.88) 100%
+    );
+  }
+  .flame-punch {
+    text-shadow: 0 2px 14px rgba(6, 29, 22, 0.75);
+  }
+  .flame-inner {
+    gap: 36px;
+  }
+  .journey-section {
+    min-height: auto;
+  }
+  .journey-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .moment-card {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-inner {
+    padding: 0 16px;
+    height: 66px;
+    gap: 10px;
+  }
+  .mobile-drawer {
+    inset: 66px 12px auto 12px;
+  }
+  .brand-mark {
+    width: 23px;
+    height: 20px;
+  }
+  .nav-wordmark {
+    font-size: 1.72rem;
+  }
+  .nav-toggle {
+    width: 36px;
+    height: 36px;
+  }
+  .hero-wrap {
+    padding: 0 12px 18px;
+  }
+  .hero-stage {
+    height: clamp(560px, 78svh, 660px);
+    border-radius: 26px;
+  }
+  .hero-display-layer {
+    padding-top: 28px;
+  }
+  .hero-giant-title {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 12px;
+    gap: 10px;
+    font-size: clamp(5.4rem, 22vw, 7.1rem);
+    line-height: 1.08;
+  }
+  .hero-arch-wrap {
+    width: 82%;
+    max-width: 310px;
+    height: 50%;
+  }
+  .hero-burger-parallax {
+    width: 94%;
+    margin-top: -28px;
+  }
+  .hero-corner-cutout {
+    bottom: 14px;
+  }
+  .rating-pill {
+    padding: 6px 13px 6px 7px;
+  }
+  .avatar-dot {
+    width: 22px;
+    height: 22px;
+    font-size: 0.56rem;
+  }
+  .hero-circle-cta {
+    width: 92px;
+    height: 92px;
+    right: 16px;
+    bottom: 42%;
+  }
+  .cta-main {
+    font-size: 1.48rem;
+  }
+  .cta-hi {
+    font-size: 0.6rem;
+  }
+  .flame-inner {
+    padding: 36px 18px 34px;
+  }
+  .flame-headline {
+    font-size: clamp(3.5rem, 16vw, 4.8rem);
+  }
+  .journey-section {
+    padding: 36px 14px 40px;
+  }
+  .moment-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .moment-tab {
+    flex: 1;
+    font-size: 0.65rem;
+    padding: 8px 10px;
+  }
+  .timeline-step {
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+  }
+  .timeline-step:not(:first-child)::before,
+  .timeline-step:not(:last-child)::after {
+    left: 11px;
+  }
+  .step-card {
+    grid-template-columns: 62px 1fr;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .step-time {
+    font-size: 1.75rem;
+  }
+  .moment-card {
+    border-radius: 24px;
+  }
+  .moment-timer-badge {
+    top: 12px;
+    right: 12px;
+    font-size: 0.92rem;
+    padding: 4px 11px;
+  }
+  .moment-persona {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
+  .moment-persona strong {
+    font-size: 1.2rem;
+  }
+  .moment-persona span {
+    font-size: 0.72rem;
+  }
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean static snapshot override */
+body.is-snapshot * {
+  animation-play-state: paused !important;
+}

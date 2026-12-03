@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BUNBAAZ (बनबाज़) Desi + Modern Design System — Brand palette, Devanagari & Latin typography, signature patterns, UI kit, and motion specs." />
+  <meta name="theme-color" content="#0C4F3B" />
+  <title>BUNBAAZ (बनबाज़) — Desi + Modern Design System</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M3 13C3 6.2 8.8 2 16 2C23.2 2 29 6.2 29 13H3Z' fill='%23FF4D15'/%3E%3Crect x='11' y='6.2' width='2.8' height='1.5' rx='0.75' transform='rotate(-18 11 6.2)' fill='%23FAF1DF'/%3E%3Crect x='15.2' y='4.8' width='2.8' height='1.5' rx='0.75' fill='%23FAF1DF'/%3E%3Crect x='19.8' y='6.6' width='2.8' height='1.5' rx='0.75' transform='rotate(18 19.8 6.6)' fill='%23FAF1DF'/%3E%3Crect x='2' y='15' width='28' height='3.6' rx='1.8' fill='%23DDF757'/%3E%3Cpath d='M4.5 20.6H27.5V22.5C27.5 24.7 25.7 26.5 23.5 26.5H8.5C6.3 26.5 4.5 24.7 4.5 22.5V20.6Z' fill='%230C4F3B'/%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts: Poppins Black (Devanagari Hero) + Big Shoulders Display + Teko + Bricolage Grotesque + Anek Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700;800&family=Big+Shoulders+Display:wght@700;800;900&family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Poppins:wght@800;900&family=Teko:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Reusable Brand Tokens -->
+  <link rel="stylesheet" href="./styles/tokens.css" />
+
+  <style>
+    /* =====================================================================
+       BASE RESET & EDITORIAL CANVAS
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      padding: 44px 28px 64px;
+      overflow-x: hidden;
+    }
+
+    .board {
+      max-width: var(--container-board);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* =====================================================================
+       TOP HEADER — EYEBROW, WORDMARK & MASSIVE DISPLAY TITLE
+       ===================================================================== */
+    .board-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+
+    .board-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-family: var(--font-ui);
+      font-size: var(--text-eyebrow);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-fire);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-fire);
+      display: inline-block;
+    }
+
+    .brand-lockup-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.65rem;
+      letter-spacing: 0.02em;
+      color: var(--color-forest);
+      line-height: 1;
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .back-site-link {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-forest);
+      background: var(--color-surface-pure);
+      border: 1.25px solid var(--border-strong);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-site-link:hover {
+      background: var(--color-forest);
+      border-color: var(--color-forest);
+      color: var(--color-lime);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex="0"]:focus-visible {
+      outline: 2.5px solid var(--color-fire);
+      outline-offset: 3px;
+    }
+
+    .hero-title-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(3.6rem, 6.4vw, 5.4rem);
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--color-forest);
+      max-width: 720px;
+    }
+
+    .hero-headline .accent-fire {
+      color: var(--color-fire);
+    }
+
+    .hero-tagline {
+      max-width: 290px;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      padding-bottom: 6px;
+    }
+
+    .hero-tagline-hi {
+      font-family: var(--font-hindi-ui);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-forest);
+      line-height: 1.2;
+    }
+
+    .hero-tagline-en {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    /* =====================================================================
+       ROW 1 — 5 COLOR SWATCH CARDS
+       ===================================================================== */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .swatch-card {
+      position: relative;
+      height: 232px;
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      transition: transform var(--dur-base) var(--ease-snappy), box-shadow var(--dur-base) var(--ease-snappy);
+      overflow: hidden;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .swatch-card:active {
+      transform: translateY(-1px) scale(0.985);
+    }
+
+    .swatch-forest {
+      background: var(--color-forest);
+      color: var(--color-cream);
+    }
+
+    .swatch-fire {
+      background: var(--color-fire);
+      color: var(--color-surface-pure);
+    }
+
+    .swatch-lime {
+      background: var(--color-lime);
+      color: var(--color-ink);
+    }
+
+    .swatch-cream {
+      background: var(--color-cream);
+      color: var(--color-forest);
+      border: 1.5px solid rgba(12, 79, 59, 0.14);
+      box-shadow: inset 0 0 0 1px rgba(255, 253, 248, 0.7);
+    }
+
+    .swatch-ink {
+      background: var(--color-ink);
+      color: var(--color-cream);
+    }
+
+    .swatch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .swatch-hindi {
+      font-family: var(--font-hindi-ui);
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0.78;
+      letter-spacing: 0.01em;
+    }
+
+    .swatch-copy-hint {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      transform: translateY(-2px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .swatch-lime .swatch-copy-hint,
+    .swatch-cream .swatch-copy-hint {
+      background: rgba(8, 46, 35, 0.09);
+    }
+
+    .swatch-card:hover .swatch-copy-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .swatch-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .swatch-name {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 2.05rem;
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+    }
+
+    .swatch-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .swatch-hex {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      opacity: 0.86;
+    }
+
+    .swatch-role {
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.64;
+    }
+
+    /* =====================================================================
+       ROW 2 — 3 TYPOGRAPHY SPECIMEN CARDS (LATIN + DEVANAGARI + UI)
+       ===================================================================== */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .type-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(12, 79, 59, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 26px 26px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 242px;
+      transition: transform var(--dur-base) var(--ease-snappy), border-color var(--dur-base) ease;
+    }
+
+    .type-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(12, 79, 59, 0.22);
+    }
+
+    .type-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .type-glyph {
+      color: var(--color-forest);
+      line-height: 0.86;
+      user-select: none;
+    }
+
+    .glyph-display {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 6.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .glyph-hindi {
+      font-family: var(--font-hero-devanagari);
+      font-weight: 900;
+      font-size: 4.55rem;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      padding-top: 4px;
+    }
+
+    .glyph-ui {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 5.15rem;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+    }
+
+    .glyph-ui span {
+      font-weight: 400;
+      opacity: 0.82;
+    }
+
+    .type-script-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-forest);
+      background: var(--color-cream);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .type-script-tag.is-hindi {
+      background: rgba(255, 77, 21, 0.1);
+      color: var(--color-fire);
+      border-color: rgba(255, 77, 21, 0.2);
+    }
+
+    .type-info {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .type-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--color-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .type-role {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .type-sample {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(12, 79, 59, 0.14);
+      color: var(--color-forest);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sample-display {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .sample-hindi {
+      font-family: var(--font-hero-devanagari);
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.015em;
+    }
+
+    .sample-ui {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--color-ink);
+    }
+
+    .sample-ui strong {
+      color: var(--color-fire);
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       ROW 3 — 4 SIGNATURE DESI + MODERN PATTERN CARDS
+       ===================================================================== */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .pattern-card {
+      position: relative;
+      height: 158px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(12, 79, 59, 0.08);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform var(--dur-base) var(--ease-snappy), box-shadow var(--dur-base) var(--ease-snappy);
+    }
+
+    .pattern-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .pattern-fill {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s var(--ease-snappy);
+    }
+
+    .pattern-card:hover .pattern-fill {
+      transform: scale(1.06);
+    }
+
+    /* 1. Bespoke Jaipur Jaali Architectural Octagon-Star Lattice on Radiant Fire */
+    .pat-jaipur {
+      background: var(--grad-hero-fire);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cg fill='none' stroke='%23F9EFDB' stroke-opacity='0.26' stroke-width='1.1'%3E%3Cpath d='M34 3 L65 34 L34 65 L3 34 Z'/%3E%3Cpath d='M34 14 L54 34 L34 54 L14 34 Z' stroke-opacity='0.18'/%3E%3Cpath d='M0 0 L14 14 M68 0 L54 14 M0 68 L14 54 M68 68 L54 54' stroke-opacity='0.2'/%3E%3Ccircle cx='34' cy='34' r='2.8' stroke-opacity='0.34'/%3E%3C/g%3E%3Ccircle cx='34' cy='3' r='1.5' fill='%23DDF757' fill-opacity='0.65'/%3E%3Ccircle cx='3' cy='34' r='1.5' fill='%23DDF757' fill-opacity='0.65'/%3E%3C/svg%3E"),
+        var(--grad-hero-fire);
+      background-size: 64px 64px, 100% 100%;
+    }
+
+    /* 2. Bespoke Chakra Halo Concentric Orbits & Rangoli Stars on Deep Forest */
+    .pat-chakra {
+      background-color: var(--color-forest);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='170' viewBox='0 0 260 170'%3E%3Cg transform='translate(130, 128)' fill='none'%3E%3Ccircle r='64' stroke='%23082E23' stroke-width='16'/%3E%3Ccircle r='84' stroke='%23F9EFDB' stroke-opacity='0.35' stroke-width='1.2' stroke-dasharray='6 6'/%3E%3Ccircle r='106' stroke='%23F9EFDB' stroke-opacity='0.22' stroke-width='1.1'/%3E%3Ccircle r='44' stroke='%23DDF757' stroke-opacity='0.5' stroke-width='1.2'/%3E%3Cpolygon transform='translate(-84,-24) scale(0.42)' fill='%23DDF757' points='0,-18 4.2,-5.5 16,-11 8.5,-1 18,4.5 6,6 9,18 0,9 -9,18 -6,6 -18,4.5 -8.5,-1 -16,-11 -4.2,-5.5'/%3E%3Cpolygon transform='translate(84,-24) scale(0.42)' fill='%23DDF757' points='0,-18 4.2,-5.5 16,-11 8.5,-1 18,4.5 6,6 9,18 0,9 -9,18 -6,6 -18,4.5 -8.5,-1 -16,-11 -4.2,-5.5'/%3E%3Cpolygon transform='translate(0,-106) scale(0.45)' fill='%23FF4D15' points='0,-18 4.2,-5.5 16,-11 8.5,-1 18,4.5 6,6 9,18 0,9 -9,18 -6,6 -18,4.5 -8.5,-1 -16,-11 -4.2,-5.5'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* 3. Bespoke Mehraab Double-Arch Frame with Diamond Apex Crest on Warm Sand Paper */
+    .pat-mehraab {
+      background: radial-gradient(ellipse 85% 85% at 50% 45%, #FBF5E8 0%, #F4EDE0 68%, #EBDDC4 100%);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='160' viewBox='0 0 260 160'%3E%3Cg fill='none'%3E%3Crect x='14' y='14' width='232' height='132' stroke='%230C4F3B' stroke-opacity='0.14' stroke-width='1'/%3E%3Cg stroke='%23FF4D15' stroke-opacity='0.55' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M10 14 H18 M14 10 V18'/%3E%3Cpath d='M242 14 H250 M246 10 V18'/%3E%3C/g%3E%3Cpath d='M68 160 V94 A62 62 0 0 1 192 94 V160 Z' fill='%23FFFDF8' stroke='%230C4F3B' stroke-width='2.6'/%3E%3Cpath d='M78 160 V95 A52 52 0 0 1 182 95 V160' stroke='%230C4F3B' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Ccircle cx='130' cy='95' r='36' fill='%23FF4D15' fill-opacity='0.08'/%3E%3Ccircle cx='130' cy='95' r='36' stroke='%23FF4D15' stroke-opacity='0.3' stroke-width='1' stroke-dasharray='4 5'/%3E%3Cpolygon points='130,27 135,32 130,37 125,32' fill='%23FF4D15' stroke='%23FFFDF8' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(ellipse 85% 85% at 50% 45%, #FBF5E8 0%, #F4EDE0 68%, #EBDDC4 100%);
+      background-size: cover, 100% 100%;
+    }
+
+    /* 4. Royal Dhaba Accent Trim Checker */
+    .pat-checker {
+      background-color: var(--color-fire);
+      background-image:
+        linear-gradient(45deg, var(--color-cream) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--color-cream) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--color-cream) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--color-cream) 75%);
+      background-size: 36px 36px;
+      background-position: 0 0, 0 18px, 18px -18px, -18px 0;
+    }
+
+    .pattern-pill {
+      position: absolute;
+      bottom: 13px;
+      left: 13px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(8, 46, 35, 0.12);
+    }
+
+    .pattern-pill .hi {
+      font-family: var(--font-hindi-ui);
+      font-weight: 600;
+      opacity: 0.8;
+      font-size: 0.72rem;
+    }
+
+    .pill-dark {
+      background: var(--color-forest);
+      color: var(--color-cream);
+    }
+
+    .pill-light {
+      background: var(--color-surface-pure);
+      color: var(--color-forest);
+    }
+
+    /* =====================================================================
+       ROW 4 — INTERACTIVE UI KIT & DARK ICONOGRAPHY PANEL
+       ===================================================================== */
+    .components-grid {
+      display: grid;
+      grid-template-columns: 1.62fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .ui-kit-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(12, 79, 59, 0.08);
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .kit-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kit-row-between {
+      justify-content: space-between;
+    }
+
+    /* Core Pill Buttons */
+    .btn {
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform var(--dur-fast) var(--ease-bounce), background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-forest {
+      background: var(--color-forest);
+      color: var(--color-cream);
+    }
+
+    .btn-forest:hover {
+      background: var(--color-ink);
+      box-shadow: 0 6px 16px rgba(12, 79, 59, 0.24);
+    }
+
+    .btn-fire {
+      background: var(--color-fire);
+      color: var(--color-surface-pure);
+    }
+
+    .btn-fire:hover {
+      background: #E83E0A;
+      box-shadow: 0 6px 16px rgba(255, 77, 21, 0.28);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-forest);
+      border-color: var(--color-forest);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-forest);
+      color: var(--color-cream);
+    }
+
+    .btn-lime {
+      background: var(--color-lime);
+      color: var(--color-ink);
+    }
+
+    .btn-lime:hover {
+      background: #D0EE3F;
+      box-shadow: 0 6px 16px rgba(221, 247, 87, 0.45);
+    }
+
+    /* Interactive Filter Chips */
+    .chip-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: 1.25px solid var(--border-strong);
+      background: transparent;
+      color: var(--color-forest);
+      cursor: pointer;
+      transition: all 0.2s var(--ease-snappy);
+    }
+
+    .chip:hover {
+      border-color: var(--color-forest);
+      background: rgba(12, 79, 59, 0.06);
+    }
+
+    .chip.is-active {
+      background: var(--color-forest);
+      border-color: var(--color-forest);
+      color: var(--color-cream);
+    }
+
+    /* Authentic Indian Food Diet / Spice Micro-Badges */
+    .diet-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fssai-veg {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--color-veg);
+      background: rgba(21, 128, 61, 0.09);
+      padding: 4px 9px 4px 6px;
+      border-radius: var(--radius-pill);
+    }
+
+    .fssai-box {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid var(--color-veg);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fssai-box::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-veg);
+    }
+
+    .spice-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--color-fire);
+      background: rgba(255, 77, 21, 0.1);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Newsletter / Drop Bar */
+    .drop-form {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .plus-circle {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background: var(--color-forest);
+      color: var(--color-lime);
+      font-size: 1.35rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s var(--ease-bounce), background-color 0.2s ease;
+    }
+
+    .plus-circle:hover {
+      transform: rotate(90deg) scale(1.06);
+      background: var(--color-ink);
+    }
+
+    .input-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--color-cream);
+      border: 1.5px solid rgba(12, 79, 59, 0.12);
+      border-radius: var(--radius-pill);
+      padding: 4px 4px 4px 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-shell:focus-within {
+      border-color: var(--color-forest);
+      box-shadow: 0 0 0 3px rgba(12, 79, 59, 0.08);
+    }
+
+    .input-shell input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      outline: none;
+      min-width: 0;
+    }
+
+    .input-shell input::placeholder {
+      color: rgba(8, 46, 35, 0.48);
+    }
+
+    .input-shell .btn-join {
+      padding: 10px 20px;
+      font-size: 0.72rem;
+    }
+
+    /* Dark Iconography Card */
+    .icon-card {
+      background: linear-gradient(155deg, var(--color-forest) 0%, var(--color-ink) 100%);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px 26px;
+      color: var(--color-cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .icon-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .icon-card-title {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(250, 241, 223, 0.65);
+      letter-spacing: 0.02em;
+    }
+
+    .icon-active-readout {
+      font-family: var(--font-hindi-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--color-ink);
+      background: var(--color-lime);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      place-items: center;
+    }
+
+    .icon-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.25px solid var(--border-on-dark);
+      background: rgba(250, 241, 223, 0.03);
+      color: var(--color-cream);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s var(--ease-bounce);
+    }
+
+    .icon-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--color-lime);
+      color: var(--color-lime);
+      background: rgba(221, 247, 87, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .icon-btn.is-active {
+      border-color: var(--color-lime);
+      color: var(--color-lime);
+      background: rgba(221, 247, 87, 0.14);
+      box-shadow: 0 0 0 3px rgba(221, 247, 87, 0.14);
+    }
+
+    /* =====================================================================
+       ROW 5 — DESI + MODERN GRAPHIC DNA, BILINGUAL VOICE & MOTION SPECS
+       ===================================================================== */
+    .dna-strip {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      padding-top: 2px;
+    }
+
+    .dna-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(12, 79, 59, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .dna-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-fire);
+    }
+
+    .motifs-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    /* Signature Starburst Sticker */
+    .sticker-starburst {
+      width: 78px;
+      height: 78px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .sticker-starburst svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .sticker-starburst-text {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.1rem;
+      line-height: 0.88;
+      text-align: center;
+      color: var(--color-ink);
+      text-transform: uppercase;
+      transform: rotate(-7deg);
+    }
+
+    /* Signature Scalloped Postage Stamp */
+    .stamp-badge {
+      background: var(--color-fire);
+      color: var(--color-surface-pure);
+      padding: 11px 16px;
+      border-radius: 7px;
+      outline: 2.5px dashed var(--color-cream);
+      outline-offset: -4px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      transform: rotate(2deg);
+      box-shadow: var(--shadow-card);
+      flex-shrink: 0;
+    }
+
+    .stamp-badge .stamp-top {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.45rem;
+      letter-spacing: 0.03em;
+    }
+
+    .stamp-badge .stamp-hi {
+      font-family: var(--font-hindi-ui);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--color-lime);
+      margin-top: 2px;
+    }
+
+    /* Signature Arch Frame Preview */
+    .arch-mini {
+      width: 64px;
+      height: 76px;
+      border-radius: 999px 999px 10px 10px;
+      background: var(--color-forest);
+      border: 2px solid var(--color-lime);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-cream);
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .arch-mini span {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .arch-mini small {
+      font-family: var(--font-hindi-ui);
+      font-size: 0.64rem;
+      color: var(--color-lime);
+      font-weight: 600;
+    }
+
+    .rating-pill-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-lime);
+      color: var(--color-ink);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .rating-pill-demo small {
+      display: block;
+      font-weight: 600;
+      font-size: 0.66rem;
+      opacity: 0.8;
+    }
+
+    /* Live Marquee Ticker Strip */
+    .marquee-box {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      background: var(--color-forest);
+      color: var(--color-lime);
+      border-radius: var(--radius-pill);
+      padding: 9px 0;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 16px;
+      padding-left: 18px;
+      white-space: nowrap;
+      animation: ticker 16s linear infinite;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+    }
+
+    body.is-poster .marquee-track {
+      animation: none;
+    }
+
+    .marquee-track .sep {
+      color: var(--color-fire);
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Voice & Motion Matrix */
+    .voice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .voice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--color-cream);
+      font-size: 0.78rem;
+    }
+
+    .voice-lang {
+      font-weight: 800;
+      font-size: 0.66rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--color-cream);
+      background: var(--color-forest);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .voice-lang.lang-hinglish {
+      background: var(--color-fire);
+    }
+
+    .voice-lang.lang-hindi {
+      background: var(--color-ink);
+      color: var(--color-lime);
+    }
+
+    .voice-copy {
+      font-weight: 600;
+      color: var(--color-ink);
+      text-align: right;
+    }
+
+    .voice-copy.is-hi {
+      font-family: var(--font-hindi-ui);
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .motion-pill-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .motion-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--color-forest);
+      background: rgba(12, 79, 59, 0.08);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* =====================================================================
+       TOAST NOTIFICATION (COPY HEX / ACTION FEEDBACK)
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--color-ink);
+      color: var(--color-cream);
+      border: 1.5px solid var(--color-lime);
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-lift);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-snappy);
+      z-index: 100;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 960px) {
+      .color-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .type-grid {
+        grid-template-columns: 1fr;
+      }
+      .pattern-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .components-grid,
+      .dna-strip {
+        grid-template-columns: 1fr;
+      }
+      .hero-tagline {
+        text-align: left;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 28px 16px 48px;
+      }
+      .color-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .swatch-card {
+        height: 184px;
+      }
+      .ui-kit-card {
+        padding: 20px 18px;
+      }
+      .drop-form {
+        gap: 8px;
+      }
+      .plus-circle {
+        width: 40px;
+        height: 40px;
+      }
+      .input-shell {
+        padding: 4px 4px 4px 12px;
+      }
+      .input-shell .btn-join {
+        padding: 9px 14px;
+        font-size: 0.68rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="board" id="design-board">
+    <!-- ==================== HEADER ==================== -->
+    <header class="board-header anim-reveal">
+      <div class="board-meta-bar">
+        <span class="eyebrow">Chapter 01 &mdash; Design System</span>
+        <div class="brand-lockup-group">
+          <a href="./index.html" class="back-site-link">&larr; Live Site</a>
+          <a href="./index.html" class="brand-lockup" aria-label="BUNBAAZ Home">
+            <svg width="24" height="21" viewBox="0 0 32 28" fill="none" aria-hidden="true">
+              <path d="M3 13C3 6.2 8.8 2 16 2C23.2 2 29 6.2 29 13H3Z" fill="#FF4D15" />
+              <rect x="11" y="6.2" width="2.8" height="1.5" rx="0.75" transform="rotate(-18 11 6.2)" fill="#FAF1DF" />
+              <rect x="15.2" y="4.8" width="2.8" height="1.5" rx="0.75" fill="#FAF1DF" />
+              <rect x="19.8" y="6.6" width="2.8" height="1.5" rx="0.75" transform="rotate(18 19.8 6.6)" fill="#FAF1DF" />
+              <rect x="2" y="15" width="28" height="3.6" rx="1.8" fill="#DDF757" />
+              <path d="M4.5 20.6H27.5V22.5C27.5 24.7 25.7 26.5 23.5 26.5H8.5C6.3 26.5 4.5 24.7 4.5 22.5V20.6Z" fill="#0C4F3B" />
+            </svg>
+            <span class="brand-wordmark">BUN<span style="color:var(--color-fire)">BAAZ</span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-title-wrap">
+        <h1 class="hero-headline">
+          BUILT ON <span class="accent-fire">TADKA</span>, FIRE<br />
+          AND A LITTLE NIMBU.
+        </h1>
+        <div class="hero-tagline">
+          <span class="hero-tagline-hi">देसी स्वाद, मॉडर्न अंदाज़।</span>
+          <span class="hero-tagline-en">Loud street energy, quiet Swiss structure.<br />Hindi &middot; Hinglish &middot; English.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== ROW 1: 5 SIGNATURE COLORS ==================== -->
+    <section class="color-grid" aria-label="Color Palette">
+      <article class="swatch-card swatch-forest anim-reveal" tabindex="0" role="button" aria-label="Copy FOREST #0C4F3B" data-hex="#0C4F3B" data-name="FOREST (पुदीना)">
+        <div class="swatch-top">
+          <span class="swatch-hindi">पुदीना</span>
+          <span class="swatch-copy-hint">Copy</span>
+        </div>
+        <div class="swatch-bottom">
+          <h2 class="swatch-name">FOREST</h2>
+          <div class="swatch-meta">
+            <span class="swatch-hex">#0C4F3B</span>
+            <span class="swatch-role">Primary</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="swatch-card swatch-fire anim-reveal" tabindex="0" role="button" aria-label="Copy FIRE #FF4D15" data-hex="#FF4D15" data-name="FIRE (तड़का)">
+        <div class="swatch-top">
+          <span class="swatch-hindi">तड़का</span>
+          <span class="swatch-copy-hint">Copy</span>
+        </div>
+        <div class="swatch-bottom">
+          <h2 class="swatch-name">FIRE</h2>
+          <div class="swatch-meta">
+            <span class="swatch-hex">#FF4D15</span>
+            <span class="swatch-role">Heat / CTA</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="swatch-card swatch-lime anim-reveal" tabindex="0" role="button" aria-label="Copy LIME #DDF757" data-hex="#DDF757" data-name="LIME (नींबू)">
+        <div class="swatch-top">
+          <span class="swatch-hindi">नींबू</span>
+          <span class="swatch-copy-hint">Copy</span>
+        </div>
+        <div class="swatch-bottom">
+          <h2 class="swatch-name">LIME</h2>
+          <div class="swatch-meta">
+            <span class="swatch-hex">#DDF757</span>
+            <span class="swatch-role">Citrus Pop</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="swatch-card swatch-cream anim-reveal" tabindex="0" role="button" aria-label="Copy CREAM #F9EFDB" data-hex="#F9EFDB" data-name="CREAM (मक्खन)">
+        <div class="swatch-top">
+          <span class="swatch-hindi">मक्खन</span>
+          <span class="swatch-copy-hint">Copy</span>
+        </div>
+        <div class="swatch-bottom">
+          <h2 class="swatch-name">CREAM</h2>
+          <div class="swatch-meta">
+            <span class="swatch-hex">#F9EFDB</span>
+            <span class="swatch-role">Canvas</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="swatch-card swatch-ink anim-reveal" tabindex="0" role="button" aria-label="Copy INK #082E23" data-hex="#082E23" data-name="INK (काजल)">
+        <div class="swatch-top">
+          <span class="swatch-hindi">काजल</span>
+          <span class="swatch-copy-hint">Copy</span>
+        </div>
+        <div class="swatch-bottom">
+          <h2 class="swatch-name">INK</h2>
+          <div class="swatch-meta">
+            <span class="swatch-hex">#082E23</span>
+            <span class="swatch-role">Deep Text</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== ROW 2: 3 TYPOGRAPHY SPECIMENS ==================== -->
+    <section class="type-grid" aria-label="Typography System">
+      <!-- Heavy Devanagari Hero Display Sans-Serif -->
+      <article class="type-card anim-reveal">
+        <div class="type-card-top">
+          <div class="type-glyph glyph-hindi" lang="hi">अआ</div>
+          <span class="type-script-tag is-hindi">हिन्दी HERO</span>
+        </div>
+        <div class="type-info">
+          <div class="type-name">Poppins Black (900)</div>
+          <div class="type-role">Heavy Devanagari Display / Hero statements</div>
+          <div class="type-sample sample-hindi" lang="hi">फुल तड़का &middot; असली बनबाज़</div>
+        </div>
+      </article>
+
+      <!-- Latin / Hinglish Condensed Editorial Display -->
+      <article class="type-card anim-reveal">
+        <div class="type-card-top">
+          <div class="type-glyph glyph-display">Aa</div>
+          <span class="type-script-tag">EN &middot; HINGLISH</span>
+        </div>
+        <div class="type-info">
+          <div class="type-name">Big Shoulders Display</div>
+          <div class="type-role">Wordmark, manifesto, marquee &amp; loud CTAs</div>
+          <div class="type-sample sample-display">ZAIKA APNA. ANDAAZ APNA.</div>
+        </div>
+      </article>
+
+      <!-- UI Headings, Prices & Body -->
+      <article class="type-card anim-reveal">
+        <div class="type-card-top">
+          <div class="type-glyph glyph-ui">A<span>a</span></div>
+          <span class="type-script-tag">UI + ₹ BODY</span>
+        </div>
+        <div class="type-info">
+          <div class="type-name">Bricolage Grotesque &amp; Anek</div>
+          <div class="type-role">Headings / ₹ Prices, buttons, forms &amp; Hindi UI</div>
+          <div class="type-sample sample-ui">Double Tadka <strong>₹249</strong> &middot; 12 min mein garam.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== ROW 3: 4 BESPOKE LUXURY PATTERNS ==================== -->
+    <section class="pattern-grid" aria-label="Brand Patterns">
+      <article class="pattern-card anim-reveal" tabindex="0" role="button" data-pattern="Jaipur Jaali (जयपुरी जाली)">
+        <div class="pattern-fill pat-jaipur"></div>
+        <span class="pattern-pill pill-light">Jaipur Jaali <span class="hi">जयपुरी जाली</span></span>
+      </article>
+
+      <article class="pattern-card anim-reveal" tabindex="0" role="button" data-pattern="Chakra Halo (चक्र आभा)">
+        <div class="pattern-fill pat-chakra"></div>
+        <span class="pattern-pill pill-light">Chakra Halo <span class="hi">चक्र आभा</span></span>
+      </article>
+
+      <article class="pattern-card anim-reveal" tabindex="0" role="button" data-pattern="Mehraab Arch (मेहराब)">
+        <div class="pattern-fill pat-mehraab"></div>
+        <span class="pattern-pill pill-dark">Mehraab Arch <span class="hi">मेहराब</span></span>
+      </article>
+
+      <article class="pattern-card anim-reveal" tabindex="0" role="button" data-pattern="Royal Checker Trim (शाही चेक)">
+        <div class="pattern-fill pat-checker"></div>
+        <span class="pattern-pill pill-dark">Royal Checker</span>
+      </article>
+    </section>
+
+    <!-- ==================== ROW 4: UI COMPONENTS & ICONOGRAPHY ==================== -->
+    <section class="components-grid" aria-label="UI Components and Icons">
+      <!-- Left Card: Buttons, Filter Pills, FSSAI Badges & Input -->
+      <div class="ui-kit-card anim-reveal">
+        <!-- Buttons -->
+        <div class="kit-row">
+          <button type="button" class="btn btn-forest" data-action="Order Karo clicked">ORDER KARO</button>
+          <button type="button" class="btn btn-fire" data-action="Menu Dekho clicked">MENU DEKHO</button>
+          <button type="button" class="btn btn-outline" data-action="Book Adda clicked">BOOK ADDA</button>
+          <button type="button" class="btn btn-lime" data-action="Added to Bag (+₹249)">₹249 &middot; + ADD</button>
+        </div>
+
+        <!-- Filter Pills + Indian Diet Badges -->
+        <div class="kit-row kit-row-between">
+          <div class="chip-group" role="tablist" aria-label="Menu Category Filters">
+            <button type="button" class="chip is-active" role="tab" aria-selected="true">Sab</button>
+            <button type="button" class="chip" role="tab" aria-selected="false">Burgers</button>
+            <button type="button" class="chip" role="tab" aria-selected="false">Chakhna</button>
+            <button type="button" class="chip" role="tab" aria-selected="false">Sips</button>
+            <button type="button" class="chip" role="tab" aria-selected="false">Combos</button>
+          </div>
+          <div class="diet-badges">
+            <span class="fssai-veg"><span class="fssai-box"></span>VEG</span>
+            <span class="spice-tag">&#9650; TEZ</span>
+          </div>
+        </div>
+
+        <!-- Newsletter / Club Input Bar -->
+        <form class="drop-form" id="drop-form">
+          <button type="button" class="plus-circle" id="quick-plus" aria-label="Quick add">+</button>
+          <div class="input-shell">
+            <input
+              type="email"
+              id="drop-email"
+              placeholder="Apna email daalo, pehla bite pao..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-forest btn-join">JOIN KARO</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Dark Card: Rounded Stroke Icon System -->
+      <div class="icon-card anim-reveal">
+        <div class="icon-card-head">
+          <span class="icon-card-title">Stroke Rounded Icons &middot; 1.75px</span>
+          <span class="icon-active-readout" id="icon-readout">Bag &middot; थैला</span>
+        </div>
+
+        <div class="icon-grid">
+          <!-- 1. Home / Adda -->
+          <button type="button" class="icon-btn" data-label="Adda · घर" aria-label="Home">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5" />
+              <path d="M9.5 20.5v-6h5v6" />
+            </svg>
+          </button>
+
+          <!-- 2. Search / Khojo -->
+          <button type="button" class="icon-btn" data-label="Khojo · खोजो" aria-label="Search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.8-3.8" />
+            </svg>
+          </button>
+
+          <!-- 3. Cart / Bag (Default Active in Nimbu Lime) -->
+          <button type="button" class="icon-btn is-active" data-label="Bag · थैला" aria-label="Cart">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.4-1.1L20.5 7H6.2" />
+              <circle cx="9.5" cy="19.5" r="1.4" />
+              <circle cx="17.5" cy="19.5" r="1.4" />
+            </svg>
+          </button>
+
+          <!-- 4. Flame / Mirchi Heat -->
+          <button type="button" class="icon-btn" data-label="Tadka · आग" aria-label="Spice Flame">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3c.8 3.2 4.5 4.8 4.5 9.2a4.8 4.8 0 1 1-9.6 0c0-2.1 1-3.8 2.3-5.2-.1 1.6.7 2.6 1.8 2.8C10.8 7.5 11.4 5.2 12 3z" />
+            </svg>
+          </button>
+
+          <!-- 5. Delivery Truck / Express -->
+          <button type="button" class="icon-btn" data-label="Express · डिलीवरी" aria-label="Delivery">
+            <svg viewBox="0 0 24 24">
+              <rect x="2.5" y="6.5" width="12.5" height="9.5" rx="1.5" />
+              <path d="M15 9.5h3.8l2.7 3.2v3.3H15" />
+              <circle cx="7" cy="18" r="1.8" />
+              <circle cx="17.5" cy="18" r="1.8" />
+            </svg>
+          </button>
+
+          <!-- 6. Map Pin / Kitchen -->
+          <button type="button" class="icon-btn" data-label="Kitchen · अड्डा" aria-label="Location">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11z" />
+              <circle cx="12" cy="10" r="2.2" />
+            </svg>
+          </button>
+
+          <!-- 7. Clock / 12 Min Garam -->
+          <button type="button" class="icon-btn" data-label="12 Min · गरमा-गरम" aria-label="Delivery Time">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7.5v4.8l3.2 1.8" />
+            </svg>
+          </button>
+
+          <!-- 8. Star / 4.9 Rated -->
+          <button type="button" class="icon-btn" data-label="4.9★ · मस्त" aria-label="Ratings">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 3.5l2.55 5.18 5.72.83-4.13 4.03.98 5.69L12 16.54l-5.12 2.69.98-5.69-4.13-4.03 5.72-.83L12 3.5z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROW 5: DESI + MODERN DNA & VOICE MATRIX ==================== -->
+    <section class="dna-strip" aria-label="Brand Motifs, Voice and Motion Specs">
+      <!-- Signature Graphic Motifs -->
+      <div class="dna-card anim-reveal">
+        <span class="dna-label">Graphic Motifs, Stickers &amp; Ticker</span>
+        <div class="motifs-row">
+          <!-- 12-Point Nimbu Starburst -->
+          <div class="sticker-starburst" id="starburst-badge" tabindex="0" role="button" aria-label="Spin 3 Taps Max sticker" title="Click to spin">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <polygon
+                fill="#DDF757"
+                points="50,2 58.6,15.5 74,8.4 74.8,24.4 91.6,26 84.5,41.4 98,50 84.5,58.6 91.6,74 74.8,75.6 74,91.6 58.6,84.5 50,98 41.4,84.5 26,91.6 25.2,75.6 8.4,74 15.5,58.6 2,50 15.5,41.4 8.4,26 25.2,24.4 26,8.4 41.4,15.5"
+              />
+            </svg>
+            <span class="sticker-starburst-text">3 TAPS<br />MAX</span>
+          </div>
+
+          <!-- Fire Scalloped Postage Stamp -->
+          <div class="stamp-badge">
+            <span class="stamp-top">100% DESI</span>
+            <span class="stamp-hi">ताज़ा &bull; 2026</span>
+          </div>
+
+          <!-- Mehraab Double-Arch Frame Motif -->
+          <div class="arch-mini">
+            <span>MEHRAAB</span>
+            <small>आर्च</small>
+          </div>
+
+          <!-- Social Proof Rating Pill -->
+          <div class="rating-pill-demo">
+            <span>4.9 &#9733;&#9733;&#9733;&#9733;&#9733;<small>12K+ happy foodies</small></span>
+          </div>
+        </div>
+
+        <!-- Live Marquee Ribbon -->
+        <div class="marquee-box" aria-hidden="true">
+          <div class="marquee-track">
+            <span>DESI SMASH</span><span class="sep">&#10041;</span>
+            <span>MASALA TIKKI</span><span class="sep">&#10041;</span>
+            <span>असली बनबाज़</span><span class="sep">&#10041;</span>
+            <span>TADKA FRIES</span><span class="sep">&#10041;</span>
+            <span>NIMBU SHIKANJI</span><span class="sep">&#10041;</span>
+            <span>DESI SMASH</span><span class="sep">&#10041;</span>
+            <span>MASALA TIKKI</span><span class="sep">&#10041;</span>
+            <span>असली बनबाज़</span><span class="sep">&#10041;</span>
+            <span>TADKA FRIES</span><span class="sep">&#10041;</span>
+            <span>NIMBU SHIKANJI</span><span class="sep">&#10041;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bilingual Voice & Motion DNA -->
+      <div class="dna-card anim-reveal">
+        <span class="dna-label">Trilingual Voice &amp; Motion DNA</span>
+        <div class="voice-list">
+          <div class="voice-row">
+            <span class="voice-lang">EN</span>
+            <span class="voice-copy">No boring burgers. Loud, messy craft.</span>
+          </div>
+          <div class="voice-row">
+            <span class="voice-lang lang-hinglish">Hinglish</span>
+            <span class="voice-copy">Ek bite lo, baki sab bhool jao.</span>
+          </div>
+          <div class="voice-row">
+            <span class="voice-lang lang-hindi">हिन्दी</span>
+            <span class="voice-copy is-hi">असली देसी तड़का, गरमा-गरम 12 मिनट में।</span>
+          </div>
+        </div>
+        <div class="motion-pill-bar">
+          <span class="motion-chip">GSAP 3 + ScrollTrigger</span>
+          <span class="motion-chip">Lenis Smooth (lerp 0.08)</span>
+          <span class="motion-chip">Pure Frontend &middot; Zero Backend</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- GSAP 3 + Lenis Smooth Scroll -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const isStaticPoster = new URLSearchParams(window.location.search).has("poster");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (isStaticPoster) document.body.classList.add("is-poster");
+
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      let motionInitialized = false;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("is-visible");
+        }, 2100);
+      }
+
+      function bindActivate(el, handler) {
+        el.addEventListener("click", handler);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handler();
+          }
+        });
+      }
+
+      // 1. Click-to-copy color swatches (with clearProps so hover lift keeps working)
+      document.querySelectorAll(".swatch-card").forEach((card) => {
+        bindActivate(card, () => {
+          const hex = card.dataset.hex;
+          const name = card.dataset.name;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(hex).catch(() => {});
+          }
+          showToast(`Copied ${hex} — ${name}`);
+          if (window.gsap && !prefersReducedMotion) {
+            gsap.fromTo(
+              card,
+              { scale: 0.96 },
+              { scale: 1, duration: 0.35, ease: "back.out(2.2)", clearProps: "transform" }
+            );
+          }
+        });
+      });
+
+      // 2. Pattern cards click & keyboard feedback
+      document.querySelectorAll(".pattern-card").forEach((card) => {
+        bindActivate(card, () => {
+          showToast(`Pattern token: ${card.dataset.pattern}`);
+        });
+      });
+
+      // 3. Interactive Filter Chips
+      const chips = document.querySelectorAll(".chip");
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((c) => {
+            c.classList.remove("is-active");
+            c.setAttribute("aria-selected", "false");
+          });
+          chip.classList.add("is-active");
+          chip.setAttribute("aria-selected", "true");
+          showToast(`Filter active: ${chip.textContent}`);
+        });
+      });
+
+      // 4. Action Buttons tactile feedback
+      document.querySelectorAll(".ui-kit-card .btn[data-action]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showToast(btn.dataset.action);
+        });
+      });
+
+      // 5. Drop Form interactive test
+      const dropForm = document.getElementById("drop-form");
+      const dropEmail = document.getElementById("drop-email");
+      dropForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = dropEmail.value.trim();
+        showToast(val ? `Bunbaaz Club joined (${val})!` : "Email daalo pehle! (Try typing an email)");
+        if (val) dropEmail.value = "";
+      });
+
+      document.getElementById("quick-plus").addEventListener("click", () => {
+        showToast("Quick Combo Add triggered (+1)");
+      });
+
+      // 6. Interactive Icon Grid with synced aria-pressed state
+      const iconBtns = document.querySelectorAll(".icon-btn");
+      const iconReadout = document.getElementById("icon-readout");
+      iconBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.classList.contains("is-active")));
+        const activate = () => {
+          iconBtns.forEach((b) => {
+            b.classList.remove("is-active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("is-active");
+          btn.setAttribute("aria-pressed", "true");
+          iconReadout.textContent = btn.dataset.label;
+        };
+        btn.addEventListener("click", activate);
+        btn.addEventListener("mouseenter", activate);
+      });
+
+      // 7. Spin the Starburst Sticker on click or keyboard
+      const starburst = document.getElementById("starburst-badge");
+      if (starburst) {
+        bindActivate(starburst, () => {
+          if (window.gsap && !prefersReducedMotion) {
+            gsap.to(starburst.querySelector("svg"), {
+              rotation: "+=120",
+              duration: 0.7,
+              ease: "elastic.out(1, 0.55)"
+            });
+          }
+          showToast("3 Taps Max — Craving to Checkout!");
+        });
+      }
+
+      // 8. Initialize Lenis Smooth Scroll & GSAP Entrance safely (no load-event race)
+      function initBoardMotion() {
+        if (motionInitialized || isStaticPoster || prefersReducedMotion) return;
+        motionInitialized = true;
+
+        if (typeof Lenis !== "undefined") {
+          const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        }
+
+        if (typeof gsap !== "undefined") {
+          gsap.from(".anim-reveal", {
+            y: 18,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.045,
+            ease: "power3.out",
+            clearProps: "transform,opacity"
+          });
+        }
+      }
+
+      if (document.readyState === "complete") {
+        initBoardMotion();
+      } else {
+        window.addEventListener("load", initBoardMotion, { once: true });
+      }
+    });
+  </script>
+</body>
+</html>
